@@ -512,12 +512,13 @@
     }
 
     .portrait-frame {
-      height: clamp(420px, min(40vw, 63vh), 580px);
+      height: clamp(430px, min(46vw, 70vh), 650px);
       aspect-ratio: 415 / 580;
       width: auto;
+      max-width: 100%;
       border-radius: 9999px;
       background: var(--bg-surface);
-      padding: clamp(18px, 1.8vw, 24px);
+      padding: clamp(16px, 1.6vw, 22px);
       box-shadow: 0 6px 40px rgba(20, 20, 20, 0.05);
     }
 
@@ -985,6 +986,42 @@
       font-size: 18px;
     }
 
+    .project-app-logo {
+      width: 54px;
+      height: 54px;
+      border-radius: 15px;
+      object-fit: cover;
+      display: block;
+      margin-bottom: 14px;
+      box-shadow: 0 10px 24px rgba(20, 20, 20, 0.14);
+      border: 1px solid rgba(20, 20, 20, 0.08);
+    }
+
+    .pm-head {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      margin-bottom: 14px;
+      padding-right: 40px;
+    }
+
+    .pm-logo {
+      width: 56px;
+      height: 56px;
+      border-radius: 15px;
+      object-fit: cover;
+      flex-shrink: 0;
+      display: none;
+      box-shadow: 0 10px 24px rgba(20, 20, 20, 0.14);
+      border: 1px solid rgba(20, 20, 20, 0.08);
+    }
+
+    body.a11y-dark .project-app-logo,
+    body.a11y-dark .pm-logo {
+      border-color: rgba(255, 255, 255, 0.14);
+      box-shadow: 0 12px 26px rgba(0, 0, 0, 0.45);
+    }
+
     /* ==========================================================================
        ABOUT & TECHNICAL SKILLS SECTION
        ========================================================================== */
@@ -1353,7 +1390,7 @@
 
     .toast {
       position: fixed;
-      bottom: 24px;
+      bottom: 82px;
       right: 24px;
       background: var(--ink-primary);
       color: #FFFFFF;
@@ -1378,270 +1415,152 @@
     }
 
     /* ==========================================================================
-       ACCESSIBILITY COMFORT LAB & MODES
+       ACCESSIBILITY & VIBES WIDGET
        ========================================================================== */
-    html.a11y-dark {
-      --bg-canvas: #121316;
-      --bg-surface: #1A1C21;
-      --bg-chip: #22252C;
-      --bg-social: #272A32;
-      --ink-primary: #F2F0EA;
-      --ink-secondary: #C2BFB6;
-      --ink-muted: #8E8B82;
-      --border-subtle: rgba(255, 255, 255, 0.12);
-      --border-dashed: rgba(255, 255, 255, 0.28);
-    }
-
-    html.a11y-dark .ambient-orb-1 {
-      background: radial-gradient(circle, rgba(94, 84, 68, 0.35) 0%, transparent 70%);
-    }
-
-    html.a11y-dark .ambient-orb-2 {
-      background: radial-gradient(circle, rgba(46, 78, 60, 0.38) 0%, transparent 70%);
-    }
-
-    html.a11y-dark .site-header {
-      background: rgba(18, 19, 22, 0.72);
-    }
-
-    html.a11y-dark .site-header.scrolled {
-      background: rgba(18, 19, 22, 0.9);
-      border-bottom-color: rgba(255, 255, 255, 0.08);
-    }
-
-    html.a11y-dark .btn-pill-dark,
-    html.a11y-dark .btn-pill-outline:hover,
-    html.a11y-dark .filter-pill.active,
-    html.a11y-dark .filter-pill:hover,
-    html.a11y-dark .project-card:hover .project-arrow-btn,
-    html.a11y-dark .service-row.open .service-plus,
-    html.a11y-dark .social-btn:hover,
-    html.a11y-dark .modal-close:hover,
-    html.a11y-dark .toast {
-      color: #141414;
-    }
-
-    html.a11y-dark .btn-pill-dark:hover {
-      background: #DCDAD3;
-    }
-
-    html.a11y-dark .circle-cta {
-      border-color: rgba(242, 240, 234, 0.35);
-      background: rgba(26, 28, 33, 0.72);
-    }
-
-    html.a11y-dark .circle-cta:hover {
-      background: var(--ink-primary);
-      color: #141414;
-    }
-
-    html.a11y-dark .circle-cta:hover .circle-cta-kicker {
-      color: #4D4C48;
-    }
-
-    html.a11y-dark .hero-divider-fade {
-      background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.16), transparent);
-    }
-
-    html.a11y-dark .project-card,
-    html.a11y-dark .mini-info-card,
-    html.a11y-dark .edu-card,
-    html.a11y-dark .contact-box {
-      border-color: rgba(255, 255, 255, 0.09);
-    }
-
-    html.a11y-dark .visual-sand { background: #282621; }
-    html.a11y-dark .visual-slate { background: #161920; }
-    html.a11y-dark .visual-sage { background: #212924; }
-    html.a11y-dark .visual-ink { background: #111214; }
-
-    html.a11y-dark .ui-mock {
-      background: #1E2026;
-      color: var(--ink-primary);
-      border: 1px solid rgba(255, 255, 255, 0.08);
-    }
-
-    html.a11y-dark .ui-mock-box {
-      background: #272A32;
-    }
-
-    html.a11y-dark .ui-mock-dots span {
-      background: #444752;
-    }
-
-    html.a11y-dark .portrait-fallback {
-      background: #22252C;
-    }
-
-    html.a11y-dark .input-field:focus {
-      background: #1E2026;
-    }
-
-    html.a11y-dark .modal-backdrop {
-      background: rgba(0, 0, 0, 0.68);
-    }
-
-    html.a11y-big-text .hero-bio { font-size: 17.5px; line-height: 1.72; }
-    html.a11y-big-text .project-desc { font-size: 15.5px !important; line-height: 1.65; }
-    html.a11y-big-text .project-card.project-featured .project-desc { font-size: 18px !important; }
-    html.a11y-big-text .about-statement { font-size: 20px; line-height: 1.72; }
-    html.a11y-big-text .service-body-inner { font-size: 17px; line-height: 1.7; }
-    html.a11y-big-text .exp-sub,
-    html.a11y-big-text .edu-meta,
-    html.a11y-big-text .pm-bullets { font-size: 16.5px; line-height: 1.68; }
-    html.a11y-big-text .dashed-pill { font-size: 13.5px !important; }
-    html.a11y-big-text .input-field { font-size: 16px; }
-
-    html.a11y-calm *,
-    html.a11y-calm *::before,
-    html.a11y-calm *::after {
-      animation-duration: 0.01ms !important;
-      animation-iteration-count: 1 !important;
-      transition-duration: 0.01ms !important;
-      scroll-behavior: auto !important;
-    }
-
-    html.a11y-calm [data-reveal] {
-      opacity: 1 !important;
-      filter: none !important;
-      transform: none !important;
-    }
-
-    .a11y-ruler {
-      position: fixed;
-      left: 0;
-      right: 0;
-      top: 50vh;
-      height: 88px;
-      transform: translateY(-50%);
-      pointer-events: none;
-      z-index: 90;
-      display: none;
-      border-top: 1px solid rgba(56, 211, 116, 0.65);
-      border-bottom: 1px solid rgba(56, 211, 116, 0.65);
-      background: rgba(56, 211, 116, 0.04);
-      box-shadow: 0 0 0 100vmax rgba(20, 20, 20, 0.25);
-    }
-
-    html.a11y-dark .a11y-ruler {
-      box-shadow: 0 0 0 100vmax rgba(0, 0, 0, 0.52);
-    }
-
-    html.a11y-ruler .a11y-ruler {
-      display: block;
-    }
-
     .a11y-dock {
       position: fixed;
-      left: 24px;
+      right: 24px;
       bottom: 24px;
-      z-index: 95;
+      z-index: 110;
       display: flex;
       flex-direction: column;
-      align-items: flex-start;
+      align-items: flex-end;
       gap: 12px;
     }
 
-    .a11y-panel {
-      width: min(352px, calc(100vw - 32px));
-      background: var(--bg-surface);
+    .a11y-trigger {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      padding: 11px 18px;
+      border-radius: 9999px;
+      background: rgba(250, 248, 247, 0.92);
       border: 1px solid var(--border-subtle);
-      border-radius: 24px;
-      padding: 18px;
-      box-shadow: 0 22px 55px rgba(0, 0, 0, 0.16);
+      box-shadow: 0 10px 30px rgba(20, 20, 20, 0.10);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      font-size: 12.5px;
+      font-weight: 600;
+      color: var(--ink-primary);
+      transition: transform 0.25s var(--transition-smooth), border-color 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .a11y-trigger:hover {
+      transform: translateY(-2px);
+      border-color: var(--ink-primary);
+    }
+
+    .a11y-trigger svg {
+      width: 16px;
+      height: 16px;
+      flex-shrink: 0;
+    }
+
+    .a11y-active-count {
       display: none;
-      transform-origin: bottom left;
+      padding: 2px 7px;
+      border-radius: 9999px;
+      background: var(--accent-green);
+      color: #141414;
+      font-size: 10.5px;
+      font-weight: 700;
+      line-height: 1.3;
+    }
+
+    .a11y-active-count.visible {
+      display: inline-block;
+    }
+
+    .a11y-panel {
+      width: min(340px, calc(100vw - 32px));
+      padding: 16px;
+      border-radius: 24px;
+      background: rgba(250, 248, 247, 0.96);
+      border: 1px solid var(--border-subtle);
+      box-shadow: 0 22px 55px rgba(20, 20, 20, 0.16);
+      backdrop-filter: blur(20px);
+      -webkit-backdrop-filter: blur(20px);
+      display: none;
+      flex-direction: column;
+      gap: 8px;
+      transform-origin: bottom right;
+      animation: modalIn 0.28s var(--transition-smooth);
     }
 
     .a11y-panel.open {
-      display: block;
-      animation: modalIn 0.3s var(--transition-smooth);
+      display: flex;
     }
 
     .a11y-panel-head {
       display: flex;
-      align-items: flex-start;
+      align-items: center;
       justify-content: space-between;
-      gap: 12px;
-      margin-bottom: 14px;
-      padding-bottom: 12px;
+      padding: 2px 6px 8px;
       border-bottom: 1px solid var(--border-subtle);
     }
 
-    .a11y-panel-kicker {
-      font-size: 10px;
+    .a11y-panel-title {
+      font-size: 10.5px;
       font-weight: 700;
-      letter-spacing: 0.1em;
+      letter-spacing: 0.09em;
       text-transform: uppercase;
       color: var(--ink-muted);
-      margin-bottom: 3px;
     }
 
-    .a11y-panel-sub {
-      font-size: 13px;
+    .a11y-reset {
+      font-size: 11.5px;
+      font-weight: 600;
       color: var(--ink-secondary);
+      padding: 4px 10px;
+      border-radius: 9999px;
+      border: 1px dashed var(--border-dashed);
+      transition: all 0.2s ease;
     }
 
-    .a11y-panel-close {
-      width: 30px;
-      height: 30px;
-      border-radius: 50%;
-      border: 1px solid var(--border-subtle);
-      display: grid;
-      place-items: center;
-      font-size: 16px;
-      flex-shrink: 0;
-      transition: background 0.2s ease, color 0.2s ease;
-    }
-
-    .a11y-panel-close:hover {
+    .a11y-reset:hover {
       background: var(--ink-primary);
       color: var(--bg-canvas);
+      border-style: solid;
+      border-color: var(--ink-primary);
     }
 
-    .a11y-list {
-      display: flex;
-      flex-direction: column;
-      gap: 8px;
-    }
-
-    .a11y-item {
+    .a11y-row {
       width: 100%;
       display: flex;
       align-items: center;
       justify-content: space-between;
       gap: 12px;
-      padding: 11px 12px;
-      border-radius: 16px;
-      border: 1px solid transparent;
-      background: var(--bg-chip);
+      padding: 9px 10px;
+      border-radius: 15px;
       text-align: left;
-      transition: border-color 0.2s ease, background 0.2s ease, transform 0.2s ease;
+      border: 1px solid transparent;
+      transition: background 0.2s ease, border-color 0.2s ease;
     }
 
-    .a11y-item:hover {
+    .a11y-row:hover {
+      background: var(--bg-chip);
       border-color: var(--border-subtle);
-      transform: translateY(-1px);
     }
 
-    .a11y-item[aria-checked="true"] {
-      border-color: rgba(56, 211, 116, 0.55);
-      background: var(--bg-surface);
+    .a11y-row[aria-checked="true"] {
+      background: var(--bg-chip);
+      border-color: rgba(56, 211, 116, 0.45);
     }
 
-    .a11y-item-copy strong {
+    .a11y-row-text strong {
       display: block;
-      font-size: 13.5px;
+      font-size: 13px;
       font-weight: 600;
       color: var(--ink-primary);
-      margin-bottom: 2px;
+      line-height: 1.25;
     }
 
-    .a11y-item-copy small {
+    .a11y-row-text small {
       display: block;
-      font-size: 11.5px;
-      line-height: 1.35;
+      font-size: 11px;
       color: var(--ink-muted);
+      margin-top: 2px;
+      line-height: 1.35;
     }
 
     .a11y-switch {
@@ -1664,56 +1583,177 @@
       border-radius: 50%;
       background: #FFFFFF;
       box-shadow: 0 1px 4px rgba(0, 0, 0, 0.2);
-      transition: transform 0.2s var(--transition-smooth);
+      transition: transform 0.22s var(--transition-smooth);
     }
 
-    .a11y-item[aria-checked="true"] .a11y-switch {
+    .a11y-row[aria-checked="true"] .a11y-switch {
       background: var(--accent-green);
     }
 
-    .a11y-item[aria-checked="true"] .a11y-switch::after {
+    .a11y-row[aria-checked="true"] .a11y-switch::after {
       transform: translateX(16px);
     }
 
-    .a11y-reset {
-      width: 100%;
-      margin-top: 10px;
-      padding: 9px 12px;
-      border-radius: 9999px;
-      border: 1px dashed var(--border-dashed);
-      font-size: 11.5px;
-      font-weight: 600;
-      color: var(--ink-secondary);
-      transition: all 0.2s ease;
+    /* Reading Ruler */
+    #a11yRuler {
+      position: fixed;
+      left: 0;
+      right: 0;
+      top: 50%;
+      height: 46px;
+      transform: translateY(-50%);
+      pointer-events: none;
+      z-index: 95;
+      display: none;
+      background: rgba(56, 211, 116, 0.08);
+      border-top: 1px dashed rgba(56, 211, 116, 0.75);
+      border-bottom: 1px dashed rgba(56, 211, 116, 0.75);
+      box-shadow: 0 0 0 9999px rgba(20, 20, 20, 0.06);
     }
 
-    .a11y-reset:hover {
-      border-style: solid;
-      border-color: var(--ink-primary);
+    body.a11y-ruler-on #a11yRuler {
+      display: block;
+    }
+
+    body.a11y-dark.a11y-ruler-on #a11yRuler {
+      background: rgba(56, 211, 116, 0.11);
+      box-shadow: 0 0 0 9999px rgba(0, 0, 0, 0.24);
+    }
+
+    /* Speed-Skim (Bionic Reading) */
+    .bionic-head {
+      font-weight: 700;
       color: var(--ink-primary);
     }
 
-    .a11y-launcher {
-      box-shadow: 0 10px 28px rgba(0, 0, 0, 0.16);
-      padding: 11px 18px;
+    /* Forgot My Glasses (Larger Text) */
+    body.a11y-big-text .hero-bio,
+    body.a11y-big-text .about-statement {
+      font-size: 19px;
+      line-height: 1.72;
     }
 
-    .a11y-badge {
-      display: none;
-      align-items: center;
-      justify-content: center;
-      min-width: 18px;
-      height: 18px;
-      padding-inline: 5px;
-      border-radius: 9999px;
-      background: var(--accent-green);
+    body.a11y-big-text .project-desc,
+    body.a11y-big-text .service-body-inner,
+    body.a11y-big-text .edu-meta,
+    body.a11y-big-text .exp-sub,
+    body.a11y-big-text .pm-bullets {
+      font-size: 16.5px !important;
+      line-height: 1.68;
+    }
+
+    body.a11y-big-text .project-card.project-featured .project-desc {
+      font-size: 18px !important;
+    }
+
+    body.a11y-big-text .dashed-pill,
+    body.a11y-big-text .filter-pill {
+      font-size: 13.5px;
+    }
+
+    /* Freeze the Vibes (Calm / Reduced Motion) */
+    body.a11y-calm [data-reveal] {
+      opacity: 1 !important;
+      filter: none !important;
+      transform: none !important;
+      transition: none !important;
+    }
+
+    body.a11y-calm .hero-shell {
+      filter: none !important;
+      opacity: 1 !important;
+      transform: none !important;
+    }
+
+    body.a11y-calm .ambient-orb {
+      transform: translateX(-50%) !important;
+    }
+
+    body.a11y-calm .ambient-orb-2 {
+      transform: none !important;
+    }
+
+    /* Night Owl Mode (Dark Theme) */
+    body.a11y-dark {
+      --bg-canvas: #131311;
+      --bg-surface: #1C1C19;
+      --bg-chip: #252521;
+      --bg-social: #282824;
+      --ink-primary: #F2F1EC;
+      --ink-secondary: #C5C2BA;
+      --ink-muted: #949189;
+      --border-subtle: #31302B;
+      --border-dashed: #6D6A62;
+      background-color: var(--bg-canvas);
+      color: var(--ink-primary);
+    }
+
+    body.a11y-dark .site-header {
+      background: rgba(19, 19, 17, 0.72);
+    }
+
+    body.a11y-dark .site-header.scrolled {
+      background: rgba(19, 19, 17, 0.88);
+      border-bottom-color: rgba(255, 255, 255, 0.08);
+    }
+
+    body.a11y-dark .ambient-orb {
+      opacity: 0.14;
+    }
+
+    body.a11y-dark .project-card,
+    body.a11y-dark .mini-info-card,
+    body.a11y-dark .edu-card,
+    body.a11y-dark .contact-box {
+      border-color: rgba(255, 255, 255, 0.08);
+    }
+
+    body.a11y-dark .visual-sand { background: #2A2823; }
+    body.a11y-dark .visual-sage { background: #222923; }
+    body.a11y-dark .visual-slate { background: #15171C; }
+    body.a11y-dark .visual-ink { background: #0E0E0D; }
+
+    body.a11y-dark .ui-mock {
+      background: #242420;
+      color: var(--ink-primary);
+    }
+
+    body.a11y-dark .ui-mock-box {
+      background: #2E2E29;
+    }
+
+    body.a11y-dark .ui-mock-dots span {
+      background: #4C4B45;
+    }
+
+    body.a11y-dark .btn-pill-dark,
+    body.a11y-dark .filter-pill.active,
+    body.a11y-dark .filter-pill:hover,
+    body.a11y-dark .btn-pill-outline:hover,
+    body.a11y-dark .social-btn:hover,
+    body.a11y-dark .modal-close:hover,
+    body.a11y-dark .project-card:hover .project-arrow-btn,
+    body.a11y-dark .service-row.open .service-plus,
+    body.a11y-dark .toast {
       color: #141414;
-      font-size: 11px;
-      font-weight: 700;
     }
 
-    .a11y-badge.active {
-      display: inline-flex;
+    body.a11y-dark .btn-pill-dark:hover {
+      background: #DCDAD3;
+    }
+
+    body.a11y-dark .status-dot::after {
+      background: #141414;
+    }
+
+    body.a11y-dark .input-field:focus {
+      background: #2A2A26;
+    }
+
+    body.a11y-dark .a11y-trigger,
+    body.a11y-dark .a11y-panel {
+      background: rgba(28, 28, 25, 0.94);
+      box-shadow: 0 22px 55px rgba(0, 0, 0, 0.48);
     }
 
     /* ==========================================================================
@@ -1834,21 +1874,6 @@
         display: flex;
       }
 
-      html.a11y-dark .nav-links {
-        background: rgba(18, 19, 22, 0.96);
-      }
-
-      .a11y-dock {
-        left: 16px;
-        bottom: 16px;
-      }
-
-      .toast {
-        top: 96px;
-        bottom: auto;
-        right: 16px;
-      }
-
       .mobile-toggle {
         display: flex;
       }
@@ -1898,8 +1923,20 @@
         text-align: center;
       }
 
+      .hero-tagline {
+        white-space: normal;
+      }
+
       .hero-divider-fade {
         display: none;
+      }
+
+      .portrait-frame {
+        height: clamp(330px, 56vh, 460px);
+      }
+
+      .section {
+        padding-block: 68px;
       }
 
       .contact-box {
@@ -1908,6 +1945,48 @@
 
       .exp-row {
         grid-template-columns: 1fr;
+      }
+
+      .site-footer {
+        padding-bottom: 88px;
+      }
+
+      body.a11y-dark .nav-links {
+        background: rgba(24, 24, 21, 0.96);
+      }
+
+      .a11y-dock {
+        right: 16px;
+        bottom: 16px;
+      }
+
+      .toast {
+        right: 16px;
+        bottom: 72px;
+      }
+    }
+
+    @media (max-width: 480px) {
+      .brand {
+        font-size: 22px;
+      }
+
+      .nav-actions .btn-pill-dark {
+        padding: 9px 14px;
+        font-size: 12px;
+      }
+
+      .tag-cluster {
+        flex-wrap: wrap;
+        gap: 6px;
+      }
+
+      .tag-cluster .dashed-pill + .dashed-pill {
+        margin-left: 0;
+      }
+
+      .service-body-inner {
+        padding-left: 0;
       }
     }
   </style>
@@ -2041,7 +2120,7 @@
                 <path d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z" />
               </svg>
             </a>
-            <a href="https://linkedin.com/" target="_blank" rel="noopener noreferrer" class="social-btn" aria-label="LinkedIn">
+            <a href="https://www.linkedin.com/in/adithyantp47/" target="_blank" rel="noopener noreferrer" class="social-btn" aria-label="LinkedIn">
               <svg viewBox="0 0 24 24" fill="currentColor">
                 <path d="M19 3a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14m-.5 15.5v-5.3a3.26 3.26 0 0 0-3.26-3.26c-.85 0-1.84.52-2.28 1.3v-1.11h-2.79v8.37h2.79v-4.93c0-.77.62-1.4 1.39-1.4a1.4 1.4 0 0 1 1.4 1.4v4.93h2.75M6.88 8.56a1.68 1.68 0 0 0 1.68-1.68c0-.93-.75-1.69-1.68-1.69a1.69 1.69 0 0 0-1.69 1.69c0 .93.76 1.68 1.69 1.68m1.39 9.94v-8.37H5.5v8.37h2.77z" />
               </svg>
@@ -2155,6 +2234,7 @@
             </div>
             <div class="project-meta">
               <div>
+                <img class="project-app-logo" src="./src/projects/movcheck/moviecheck.jpg" alt="MovCheck app logo" />
                 <h3 class="project-title">MovCheck — Movie Review &amp; Watchlist App</h3>
                 <p class="project-desc">Cross-platform mobile app featuring movie discovery, community reviews, personal watchlists, and consistent navigation.</p>
                 <div class="project-tags">
@@ -2502,8 +2582,13 @@
   <div class="modal-backdrop" id="projectModal" role="dialog" aria-modal="true" aria-labelledby="projectModalTitle">
     <div class="modal-card">
       <button class="modal-close" onclick="closeModal('projectModal')" aria-label="Close modal">×</button>
-      <div class="section-kicker" id="pmKicker">Project</div>
-      <h3 class="section-title" id="projectModalTitle" style="font-size:32px; margin-bottom:14px;">Project</h3>
+      <div class="pm-head">
+        <img class="pm-logo" id="pmLogo" src="" alt="" />
+        <div>
+          <div class="section-kicker" id="pmKicker" style="margin-bottom:6px;">Project</div>
+          <h3 class="section-title" id="projectModalTitle" style="font-size:32px;">Project</h3>
+        </div>
+      </div>
       <ul class="pm-bullets" id="pmBullets"></ul>
       <div id="pmImpact" class="mini-info-card" style="margin-bottom:20px;"></div>
       <div class="project-tags" id="pmTags" style="margin-bottom:24px;"></div>
@@ -2520,60 +2605,74 @@
     </div>
   </div>
 
-  <!-- Reading Spotlight & Comfort Lab Accessibility Dock -->
-  <div class="a11y-ruler" id="a11yRuler" aria-hidden="true"></div>
-  <div class="a11y-dock" id="a11yDock">
-    <div class="a11y-panel" id="a11yPanel" role="dialog" aria-label="Comfort Lab accessibility controls">
-      <div class="a11y-panel-head">
-        <div>
-          <div class="a11y-panel-kicker">Comfort Lab • Accessibility</div>
-          <div class="a11y-panel-sub">Pick your survival gear for browsing.</div>
-        </div>
-        <button class="a11y-panel-close" id="a11yClose" type="button" aria-label="Close Comfort Lab">×</button>
-      </div>
-      <div class="a11y-list">
-        <button class="a11y-item" type="button" role="switch" aria-checked="false" data-a11y="dark">
-          <span class="a11y-item-copy">
-            <strong>3 AM Debugging Mode</strong>
-            <small>Dark theme. Blame the bugs on the night.</small>
-          </span>
-          <span class="a11y-switch" aria-hidden="true"></span>
-        </button>
-        <button class="a11y-item" type="button" role="switch" aria-checked="false" data-a11y="bigText">
-          <span class="a11y-item-copy">
-            <strong>I Forgot My Glasses</strong>
-            <small>20% larger text for zero-squint reading.</small>
-          </span>
-          <span class="a11y-switch" aria-hidden="true"></span>
-        </button>
-        <button class="a11y-item" type="button" role="switch" aria-checked="false" data-a11y="calm">
-          <span class="a11y-item-copy">
-            <strong>Motion Sickness Shield</strong>
-            <small>Freezes moving dots, blurs &amp; animations.</small>
-          </span>
-          <span class="a11y-switch" aria-hidden="true"></span>
-        </button>
-        <button class="a11y-item" type="button" role="switch" aria-checked="false" data-a11y="ruler">
-          <span class="a11y-item-copy">
-            <strong>Dramatic Spotlight</strong>
-            <small>A reading ruler that follows your cursor.</small>
-          </span>
-          <span class="a11y-switch" aria-hidden="true"></span>
-        </button>
-      </div>
-      <button class="a11y-reset" id="a11yReset" type="button" hidden>Panic reset (back to defaults)</button>
-    </div>
-    <button class="btn-pill-dark a11y-launcher" id="a11yLauncher" type="button" aria-expanded="false" aria-controls="a11yPanel">
-      <span class="status-dot"></span>
-      <span>Comfort Lab</span>
-      <span class="a11y-badge" id="a11yBadge">0</span>
-    </button>
-  </div>
-
   <!-- Notification Toast -->
   <div class="toast" id="toast">
     <span class="status-dot"></span>
     <span id="toastText">Message sent!</span>
+  </div>
+
+  <!-- Reading Ruler Overlay -->
+  <div id="a11yRuler" aria-hidden="true"></div>
+
+  <!-- Accessibility & Vibes Floating Widget -->
+  <div class="a11y-dock" id="a11yDock">
+    <div class="a11y-panel" id="a11yPanel" role="dialog" aria-label="Accessibility and view options">
+      <div class="a11y-panel-head">
+        <span class="a11y-panel-title">Accessibility &amp; Vibes</span>
+        <button class="a11y-reset" id="a11yResetBtn" type="button">Reset all</button>
+      </div>
+
+      <button class="a11y-row" type="button" role="switch" aria-checked="false" data-a11y="dark">
+        <span class="a11y-row-text">
+          <strong>Night Owl Mode</strong>
+          <small>Dark theme for 2 AM code reviews</small>
+        </span>
+        <span class="a11y-switch" aria-hidden="true"></span>
+      </button>
+
+      <button class="a11y-row" type="button" role="switch" aria-checked="false" data-a11y="big-text">
+        <span class="a11y-row-text">
+          <strong>Forgot My Glasses</strong>
+          <small>Upsizes copy without breaking the grid</small>
+        </span>
+        <span class="a11y-switch" aria-hidden="true"></span>
+      </button>
+
+      <button class="a11y-row" type="button" role="switch" aria-checked="false" data-a11y="bionic">
+        <span class="a11y-row-text">
+          <strong>Speed-Skim Bold</strong>
+          <small>Bolds word starts for impatient eyes</small>
+        </span>
+        <span class="a11y-switch" aria-hidden="true"></span>
+      </button>
+
+      <button class="a11y-row" type="button" role="switch" aria-checked="false" data-a11y="ruler">
+        <span class="a11y-row-text">
+          <strong>CGPA Reading Ruler</strong>
+          <small>Follows cursor so you don’t skip lines</small>
+        </span>
+        <span class="a11y-switch" aria-hidden="true"></span>
+      </button>
+
+      <button class="a11y-row" type="button" role="switch" aria-checked="false" data-a11y="calm">
+        <span class="a11y-row-text">
+          <strong>Freeze the Vibes</strong>
+          <small>Stops wavy dots &amp; scroll blur</small>
+        </span>
+        <span class="a11y-switch" aria-hidden="true"></span>
+      </button>
+    </div>
+
+    <button class="a11y-trigger" id="a11yToggleBtn" type="button" aria-expanded="false" aria-controls="a11yPanel">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <circle cx="12" cy="5" r="2"></circle>
+        <path d="M5 9h14"></path>
+        <path d="M12 9v6"></path>
+        <path d="m9 21 3-6 3 6"></path>
+      </svg>
+      <span>Tune view</span>
+      <span class="a11y-active-count" id="a11yCount">0</span>
+    </button>
   </div>
 
   <script>
@@ -2645,42 +2744,39 @@
           const alpha = 0.06 + smoothBand * 0.20;
           const liftY = -elev * 5;
 
+          const dotRgb = document.body.classList.contains('a11y-dark') ? '242, 241, 236' : '20, 20, 20';
           topoCtx.beginPath();
           topoCtx.arc(baseX, baseY + liftY, radius, 0, Math.PI * 2);
-          const dotRgb = document.documentElement.classList.contains('a11y-dark') ? '242, 240, 234' : '20, 20, 20';
           topoCtx.fillStyle = `rgba(${dotRgb}, ${alpha.toFixed(3)})`;
           topoCtx.fill();
         }
       }
     }
 
-    function isMotionPaused() {
-      return prefersReducedMotion || document.documentElement.classList.contains('a11y-calm');
-    }
-
+    let topoRafId = null;
     let lastFrameTime = performance.now();
-    let topoLoopRunning = false;
     function animateTopoGrid(now) {
       const dt = Math.min((now - lastFrameTime) / 1000, 0.05);
       lastFrameTime = now;
+      const motionPaused = prefersReducedMotion || document.body.classList.contains('a11y-calm');
 
-      if (!isMotionPaused()) {
+      if (!motionPaused) {
         topoTime += dt * 0.85;
       }
 
       renderTopoDots();
 
-      if (!isMotionPaused()) {
-        requestAnimationFrame(animateTopoGrid);
+      if (!motionPaused) {
+        topoRafId = requestAnimationFrame(animateTopoGrid);
       } else {
-        topoLoopRunning = false;
+        topoRafId = null;
       }
     }
 
     resizeTopoCanvas();
     window.addEventListener('resize', () => {
       resizeTopoCanvas();
-      if (isMotionPaused()) renderTopoDots();
+      if (prefersReducedMotion || document.body.classList.contains('a11y-calm')) renderTopoDots();
     });
 
     window.addEventListener('pointermove', (e) => {
@@ -2693,12 +2789,7 @@
       pointerY = -9999;
     });
 
-    if (!isMotionPaused()) {
-      topoLoopRunning = true;
-      requestAnimationFrame(animateTopoGrid);
-    } else {
-      renderTopoDots();
-    }
+    topoRafId = requestAnimationFrame(animateTopoGrid);
 
     // =========================================================================
     // 2. SCROLLING BLURRY REVEAL OBSERVER
@@ -2737,7 +2828,7 @@
         siteHeader.classList.remove('scrolled');
       }
 
-      if (!isMotionPaused()) {
+      if (!prefersReducedMotion && !document.body.classList.contains('a11y-calm')) {
         const heroHeight = heroShell.offsetHeight || 700;
         const progress = Math.min(Math.max((currentScrollY - 60) / (heroHeight * 0.75), 0), 1);
         const blurPx = (progress * 10).toFixed(2);
@@ -2843,7 +2934,9 @@
         impactValue: "Flutter • Dart • Firebase Auth • Cloud Firestore",
         tags: ["#Flutter", "#Dart", "#Firebase"],
         demoUrl: "./src/projects/movcheck/index.html",
-        demoLabel: "View App Presentation ↗"
+        demoLabel: "View App Presentation ↗",
+        logoUrl: "./src/projects/movcheck/moviecheck.jpg",
+        logoAlt: "MovCheck app logo"
       },
       {
         kicker: "Project 04 • KELTRON Knowledge Centre",
@@ -2867,6 +2960,16 @@
       document.getElementById('pmTags').innerHTML = p.tags
         .map(t => `<span class="dashed-pill">${t}</span>`)
         .join('');
+
+      const pmLogo = document.getElementById('pmLogo');
+      if (p.logoUrl) {
+        pmLogo.src = p.logoUrl;
+        pmLogo.alt = p.logoAlt || `${p.title} logo`;
+        pmLogo.style.display = 'block';
+      } else {
+        pmLogo.style.display = 'none';
+        pmLogo.removeAttribute('src');
+      }
 
       const demoBtn = document.getElementById('pmDemoBtn');
       const discussBtn = document.getElementById('pmDiscussBtn');
@@ -2900,13 +3003,11 @@
       });
     });
 
-    let toastTimer;
     function showToast(message) {
       const toast = document.getElementById('toast');
       document.getElementById('toastText').textContent = message;
       toast.classList.add('show');
-      clearTimeout(toastTimer);
-      toastTimer = setTimeout(() => toast.classList.remove('show'), 3200);
+      setTimeout(() => toast.classList.remove('show'), 3200);
     }
 
     function handleFormSubmit(e, source) {
@@ -2917,132 +3018,153 @@
     }
 
     // =========================================================================
-    // 5. COMFORT LAB (ACCESSIBILITY CONTROLS)
+    // 5. ACCESSIBILITY & VIBES CONTROLS
     // =========================================================================
-    const A11Y_STORAGE_KEY = 'portfolio_a11y_v1';
-    const a11yClassMap = {
-      dark: 'a11y-dark',
-      bigText: 'a11y-big-text',
-      calm: 'a11y-calm',
-      ruler: 'a11y-ruler'
-    };
+    const a11yDock = document.getElementById('a11yDock');
+    const a11yPanel = document.getElementById('a11yPanel');
+    const a11yToggleBtn = document.getElementById('a11yToggleBtn');
+    const a11yResetBtn = document.getElementById('a11yResetBtn');
+    const a11yCount = document.getElementById('a11yCount');
+    const a11yRuler = document.getElementById('a11yRuler');
+    const a11yRows = [...document.querySelectorAll('.a11y-row[data-a11y]')];
+
     const a11yMessages = {
-      dark: ['3 AM Debugging Mode on. Your corneas thank you.', 'Sunlit Studio Mode restored. Squint responsibly.'],
-      bigText: ['Specs engaged. Text is now 20% louder.', 'Text shrunk back to regular human size.'],
-      calm: ['Animations frozen. Even the dots are taking a nap.', 'Topographic dots are back on the treadmill.'],
-      ruler: ['Dramatic spotlight active. You are the main character now.', 'Spotlight off. Back to regular lighting.']
+      dark: ['Night Owl Mode on. Coffee not included.', 'Back to daylight mode.'],
+      'big-text': ['Font size boosted. Glasses optional.', 'Copy returned to standard size.'],
+      bionic: ['Speed-Skim enabled. Eyes at 2x speed.', 'Speed-Skim disabled.'],
+      ruler: ['Reading ruler active. Try not to skip the CGPA.', 'Reading ruler tucked away.'],
+      calm: ['Motion paused. Zero dizzy dots.', 'Topographic dots back in motion.']
     };
 
-    const a11yState = { dark: false, bigText: false, calm: false, ruler: false };
-    const a11yLauncher = document.getElementById('a11yLauncher');
-    const a11yPanel = document.getElementById('a11yPanel');
-    const a11yClose = document.getElementById('a11yClose');
-    const a11yReset = document.getElementById('a11yReset');
-    const a11yBadge = document.getElementById('a11yBadge');
-    const a11yRuler = document.getElementById('a11yRuler');
-    const a11ySwitches = document.querySelectorAll('[data-a11y]');
+    const a11yState = { dark: false, 'big-text': false, bionic: false, ruler: false, calm: false };
+
+    function setBionicMode(enabled) {
+      const targets = document.querySelectorAll(
+        '.hero-bio, .project-desc, .about-statement, .exp-sub, .service-body-inner, .edu-meta'
+      );
+
+      targets.forEach(el => {
+        if (!el.dataset.bionicOrig) {
+          el.dataset.bionicOrig = el.innerHTML;
+        }
+        if (!enabled) {
+          el.innerHTML = el.dataset.bionicOrig;
+          return;
+        }
+
+        el.innerHTML = el.dataset.bionicOrig;
+        const walker = document.createTreeWalker(el, NodeFilter.SHOW_TEXT);
+        const textNodes = [];
+        let node;
+        while ((node = walker.nextNode())) {
+          if (node.nodeValue && node.nodeValue.trim()) textNodes.push(node);
+        }
+
+        textNodes.forEach(tNode => {
+          const frag = document.createDocumentFragment();
+          const parts = tNode.nodeValue.split(/(\s+)/);
+          parts.forEach(part => {
+            if (/^\s+$/.test(part) || part.length < 2) {
+              frag.appendChild(document.createTextNode(part));
+              return;
+            }
+            const splitIdx = Math.max(1, Math.ceil(part.length * 0.42));
+            const b = document.createElement('b');
+            b.className = 'bionic-head';
+            b.textContent = part.slice(0, splitIdx);
+            frag.appendChild(b);
+            frag.appendChild(document.createTextNode(part.slice(splitIdx)));
+          });
+          tNode.parentNode.replaceChild(frag, tNode);
+        });
+      });
+    }
 
     function applyA11yState(save = true) {
-      let activeCount = 0;
-      Object.keys(a11yClassMap).forEach(key => {
-        const on = Boolean(a11yState[key]);
-        document.documentElement.classList.toggle(a11yClassMap[key], on);
-        if (on) activeCount++;
-      });
+      document.body.classList.toggle('a11y-dark', a11yState.dark);
+      document.body.classList.toggle('a11y-big-text', a11yState['big-text']);
+      document.body.classList.toggle('a11y-ruler-on', a11yState.ruler);
+      document.body.classList.toggle('a11y-calm', a11yState.calm);
+      setBionicMode(a11yState.bionic);
 
-      a11ySwitches.forEach(btn => {
-        btn.setAttribute('aria-checked', String(Boolean(a11yState[btn.dataset.a11y])));
-      });
-
-      a11yBadge.textContent = String(activeCount);
-      a11yBadge.classList.toggle('active', activeCount > 0);
-      a11yReset.hidden = activeCount === 0;
-
-      if (isMotionPaused()) {
-        heroShell.style.filter = '';
-        heroShell.style.opacity = '';
-        heroShell.style.transform = '';
+      if (a11yState.calm) {
         revealElements.forEach(el => el.classList.add('is-visible'));
-        renderTopoDots();
-      } else {
-        if (!topoLoopRunning) {
-          topoLoopRunning = true;
-          lastFrameTime = performance.now();
-          requestAnimationFrame(animateTopoGrid);
-        }
+        heroShell.style.filter = 'none';
+        heroShell.style.opacity = '1';
+        heroShell.style.transform = 'none';
+      } else if (!prefersReducedMotion && !topoRafId) {
+        lastFrameTime = performance.now();
+        topoRafId = requestAnimationFrame(animateTopoGrid);
         updateScrollEffects();
       }
 
+      renderTopoDots();
+
+      let activeTotal = 0;
+      a11yRows.forEach(row => {
+        const key = row.dataset.a11y;
+        const on = Boolean(a11yState[key]);
+        row.setAttribute('aria-checked', String(on));
+        if (on) activeTotal++;
+      });
+
+      a11yCount.textContent = String(activeTotal);
+      a11yCount.classList.toggle('visible', activeTotal > 0);
+
       if (save) {
         try {
-          localStorage.setItem(A11Y_STORAGE_KEY, JSON.stringify(a11yState));
+          localStorage.setItem('portfolio-a11y-v1', JSON.stringify(a11yState));
         } catch {}
       }
     }
 
-    try {
-      const saved = JSON.parse(localStorage.getItem(A11Y_STORAGE_KEY) || '{}');
-      Object.keys(a11yState).forEach(k => {
-        if (typeof saved[k] === 'boolean') a11yState[k] = saved[k];
-      });
-    } catch {}
-    applyA11yState(false);
-
-    function toggleA11yPanel(forceOpen) {
-      const open = typeof forceOpen === 'boolean' ? forceOpen : !a11yPanel.classList.contains('open');
-      a11yPanel.classList.toggle('open', open);
-      a11yLauncher.setAttribute('aria-expanded', String(open));
-    }
-
-    a11yLauncher.addEventListener('click', () => toggleA11yPanel());
-    a11yClose.addEventListener('click', () => {
-      toggleA11yPanel(false);
-      a11yLauncher.focus();
+    a11yToggleBtn.addEventListener('click', () => {
+      const open = a11yPanel.classList.toggle('open');
+      a11yToggleBtn.setAttribute('aria-expanded', String(open));
     });
 
-    a11ySwitches.forEach(btn => {
-      btn.addEventListener('click', () => {
-        const key = btn.dataset.a11y;
+    a11yRows.forEach(row => {
+      row.addEventListener('click', () => {
+        const key = row.dataset.a11y;
         a11yState[key] = !a11yState[key];
         applyA11yState(true);
-        const [onMsg, offMsg] = a11yMessages[key];
-        showToast(a11yState[key] ? onMsg : offMsg);
+        const msg = a11yMessages[key];
+        if (msg) showToast(a11yState[key] ? msg[0] : msg[1]);
       });
     });
 
-    a11yReset.addEventListener('click', () => {
+    a11yResetBtn.addEventListener('click', () => {
       Object.keys(a11yState).forEach(k => { a11yState[k] = false; });
       applyA11yState(true);
-      showToast('Everything reset. Fresh slate, zero chaos.');
+      showToast('Back to factory settings. Pure editorial minimalism.');
+    });
+
+    document.addEventListener('pointermove', (e) => {
+      if (!a11yState.ruler) return;
+      a11yRuler.style.top = `${e.clientY}px`;
+    }, { passive: true });
+
+    document.addEventListener('click', (e) => {
+      if (a11yPanel.classList.contains('open') && !a11yDock.contains(e.target)) {
+        a11yPanel.classList.remove('open');
+        a11yToggleBtn.setAttribute('aria-expanded', 'false');
+      }
     });
 
     document.addEventListener('keydown', (e) => {
       if (e.key === 'Escape' && a11yPanel.classList.contains('open')) {
-        toggleA11yPanel(false);
-        a11yLauncher.focus();
+        a11yPanel.classList.remove('open');
+        a11yToggleBtn.setAttribute('aria-expanded', 'false');
       }
     });
 
-    document.addEventListener('click', (e) => {
-      if (a11yPanel.classList.contains('open') && !e.target.closest('#a11yDock')) {
-        toggleA11yPanel(false);
-      }
-    });
-
-    window.addEventListener('pointermove', (e) => {
-      if (a11yState.ruler) {
-        a11yRuler.style.top = `${e.clientY}px`;
-      }
-    }, { passive: true });
-
-    document.addEventListener('focusin', (e) => {
-      if (a11yState.ruler && e.target && typeof e.target.getBoundingClientRect === 'function') {
-        const rect = e.target.getBoundingClientRect();
-        if (rect.height > 0) {
-          a11yRuler.style.top = `${rect.top + rect.height / 2}px`;
-        }
-      }
-    });
+    try {
+      const saved = JSON.parse(localStorage.getItem('portfolio-a11y-v1') || '{}');
+      Object.keys(a11yState).forEach(k => {
+        if (typeof saved[k] === 'boolean') a11yState[k] = saved[k];
+      });
+      applyA11yState(false);
+    } catch {}
   </script>
 </body>
 </html>
