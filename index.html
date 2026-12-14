@@ -2795,20 +2795,29 @@
     // 2. SCROLLING BLURRY REVEAL OBSERVER
     // =========================================================================
     const revealElements = document.querySelectorAll('[data-reveal]');
+    function revealVisibleOnScreen() {
+      const cutoff = window.innerHeight + 40;
+      revealElements.forEach(el => {
+        const rect = el.getBoundingClientRect();
+        if (rect.top < cutoff && rect.bottom > 0) {
+          el.classList.add('is-visible');
+        }
+      });
+    }
+
     const revealObserver = new IntersectionObserver((entries) => {
       entries.forEach(entry => {
         if (entry.isIntersecting) {
           entry.target.classList.add('is-visible');
-        } else if (entry.boundingClientRect.top > window.innerHeight * 0.85) {
-          entry.target.classList.remove('is-visible');
         }
       });
     }, {
-      threshold: 0.12,
-      rootMargin: '0px 0px -40px 0px'
+      threshold: 0.02,
+      rootMargin: '0px 0px 40px 0px'
     });
 
     revealElements.forEach(el => revealObserver.observe(el));
+    revealVisibleOnScreen();
 
     // =========================================================================
     // 3. CONTINUOUS SCROLL-LINKED DEPTH BLUR
@@ -2828,7 +2837,13 @@
         siteHeader.classList.remove('scrolled');
       }
 
-      if (!prefersReducedMotion && !document.body.classList.contains('a11y-calm')) {
+      const allowHeroDepthBlur =
+        !prefersReducedMotion &&
+        !document.body.classList.contains('a11y-calm') &&
+        window.innerWidth > 1024 &&
+        heroShell.offsetHeight <= window.innerHeight * 1.15;
+
+      if (allowHeroDepthBlur) {
         const heroHeight = heroShell.offsetHeight || 700;
         const progress = Math.min(Math.max((currentScrollY - 60) / (heroHeight * 0.75), 0), 1);
         const blurPx = (progress * 10).toFixed(2);
@@ -2842,10 +2857,19 @@
 
         orb1.style.transform = `translate(-50%, ${currentScrollY * 0.12}px)`;
         orb2.style.transform = `translateY(${-currentScrollY * 0.08}px)`;
+      } else {
+        heroShell.style.filter = 'none';
+        heroShell.style.opacity = '1';
+        heroShell.style.transform = 'none';
       }
 
       ticking = false;
     }
+
+    window.addEventListener('resize', () => {
+      revealVisibleOnScreen();
+      updateScrollEffects();
+    }, { passive: true });
 
     window.addEventListener('scroll', () => {
       if (!ticking) {
