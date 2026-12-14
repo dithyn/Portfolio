@@ -1378,6 +1378,345 @@
     }
 
     /* ==========================================================================
+       ACCESSIBILITY COMFORT LAB & MODES
+       ========================================================================== */
+    html.a11y-dark {
+      --bg-canvas: #121316;
+      --bg-surface: #1A1C21;
+      --bg-chip: #22252C;
+      --bg-social: #272A32;
+      --ink-primary: #F2F0EA;
+      --ink-secondary: #C2BFB6;
+      --ink-muted: #8E8B82;
+      --border-subtle: rgba(255, 255, 255, 0.12);
+      --border-dashed: rgba(255, 255, 255, 0.28);
+    }
+
+    html.a11y-dark .ambient-orb-1 {
+      background: radial-gradient(circle, rgba(94, 84, 68, 0.35) 0%, transparent 70%);
+    }
+
+    html.a11y-dark .ambient-orb-2 {
+      background: radial-gradient(circle, rgba(46, 78, 60, 0.38) 0%, transparent 70%);
+    }
+
+    html.a11y-dark .site-header {
+      background: rgba(18, 19, 22, 0.72);
+    }
+
+    html.a11y-dark .site-header.scrolled {
+      background: rgba(18, 19, 22, 0.9);
+      border-bottom-color: rgba(255, 255, 255, 0.08);
+    }
+
+    html.a11y-dark .btn-pill-dark,
+    html.a11y-dark .btn-pill-outline:hover,
+    html.a11y-dark .filter-pill.active,
+    html.a11y-dark .filter-pill:hover,
+    html.a11y-dark .project-card:hover .project-arrow-btn,
+    html.a11y-dark .service-row.open .service-plus,
+    html.a11y-dark .social-btn:hover,
+    html.a11y-dark .modal-close:hover,
+    html.a11y-dark .toast {
+      color: #141414;
+    }
+
+    html.a11y-dark .btn-pill-dark:hover {
+      background: #DCDAD3;
+    }
+
+    html.a11y-dark .circle-cta {
+      border-color: rgba(242, 240, 234, 0.35);
+      background: rgba(26, 28, 33, 0.72);
+    }
+
+    html.a11y-dark .circle-cta:hover {
+      background: var(--ink-primary);
+      color: #141414;
+    }
+
+    html.a11y-dark .circle-cta:hover .circle-cta-kicker {
+      color: #4D4C48;
+    }
+
+    html.a11y-dark .hero-divider-fade {
+      background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.16), transparent);
+    }
+
+    html.a11y-dark .project-card,
+    html.a11y-dark .mini-info-card,
+    html.a11y-dark .edu-card,
+    html.a11y-dark .contact-box {
+      border-color: rgba(255, 255, 255, 0.09);
+    }
+
+    html.a11y-dark .visual-sand { background: #282621; }
+    html.a11y-dark .visual-slate { background: #161920; }
+    html.a11y-dark .visual-sage { background: #212924; }
+    html.a11y-dark .visual-ink { background: #111214; }
+
+    html.a11y-dark .ui-mock {
+      background: #1E2026;
+      color: var(--ink-primary);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+    }
+
+    html.a11y-dark .ui-mock-box {
+      background: #272A32;
+    }
+
+    html.a11y-dark .ui-mock-dots span {
+      background: #444752;
+    }
+
+    html.a11y-dark .portrait-fallback {
+      background: #22252C;
+    }
+
+    html.a11y-dark .input-field:focus {
+      background: #1E2026;
+    }
+
+    html.a11y-dark .modal-backdrop {
+      background: rgba(0, 0, 0, 0.68);
+    }
+
+    html.a11y-big-text .hero-bio { font-size: 17.5px; line-height: 1.72; }
+    html.a11y-big-text .project-desc { font-size: 15.5px !important; line-height: 1.65; }
+    html.a11y-big-text .project-card.project-featured .project-desc { font-size: 18px !important; }
+    html.a11y-big-text .about-statement { font-size: 20px; line-height: 1.72; }
+    html.a11y-big-text .service-body-inner { font-size: 17px; line-height: 1.7; }
+    html.a11y-big-text .exp-sub,
+    html.a11y-big-text .edu-meta,
+    html.a11y-big-text .pm-bullets { font-size: 16.5px; line-height: 1.68; }
+    html.a11y-big-text .dashed-pill { font-size: 13.5px !important; }
+    html.a11y-big-text .input-field { font-size: 16px; }
+
+    html.a11y-calm *,
+    html.a11y-calm *::before,
+    html.a11y-calm *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+      scroll-behavior: auto !important;
+    }
+
+    html.a11y-calm [data-reveal] {
+      opacity: 1 !important;
+      filter: none !important;
+      transform: none !important;
+    }
+
+    .a11y-ruler {
+      position: fixed;
+      left: 0;
+      right: 0;
+      top: 50vh;
+      height: 88px;
+      transform: translateY(-50%);
+      pointer-events: none;
+      z-index: 90;
+      display: none;
+      border-top: 1px solid rgba(56, 211, 116, 0.65);
+      border-bottom: 1px solid rgba(56, 211, 116, 0.65);
+      background: rgba(56, 211, 116, 0.04);
+      box-shadow: 0 0 0 100vmax rgba(20, 20, 20, 0.25);
+    }
+
+    html.a11y-dark .a11y-ruler {
+      box-shadow: 0 0 0 100vmax rgba(0, 0, 0, 0.52);
+    }
+
+    html.a11y-ruler .a11y-ruler {
+      display: block;
+    }
+
+    .a11y-dock {
+      position: fixed;
+      left: 24px;
+      bottom: 24px;
+      z-index: 95;
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 12px;
+    }
+
+    .a11y-panel {
+      width: min(352px, calc(100vw - 32px));
+      background: var(--bg-surface);
+      border: 1px solid var(--border-subtle);
+      border-radius: 24px;
+      padding: 18px;
+      box-shadow: 0 22px 55px rgba(0, 0, 0, 0.16);
+      display: none;
+      transform-origin: bottom left;
+    }
+
+    .a11y-panel.open {
+      display: block;
+      animation: modalIn 0.3s var(--transition-smooth);
+    }
+
+    .a11y-panel-head {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 14px;
+      padding-bottom: 12px;
+      border-bottom: 1px solid var(--border-subtle);
+    }
+
+    .a11y-panel-kicker {
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--ink-muted);
+      margin-bottom: 3px;
+    }
+
+    .a11y-panel-sub {
+      font-size: 13px;
+      color: var(--ink-secondary);
+    }
+
+    .a11y-panel-close {
+      width: 30px;
+      height: 30px;
+      border-radius: 50%;
+      border: 1px solid var(--border-subtle);
+      display: grid;
+      place-items: center;
+      font-size: 16px;
+      flex-shrink: 0;
+      transition: background 0.2s ease, color 0.2s ease;
+    }
+
+    .a11y-panel-close:hover {
+      background: var(--ink-primary);
+      color: var(--bg-canvas);
+    }
+
+    .a11y-list {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .a11y-item {
+      width: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 11px 12px;
+      border-radius: 16px;
+      border: 1px solid transparent;
+      background: var(--bg-chip);
+      text-align: left;
+      transition: border-color 0.2s ease, background 0.2s ease, transform 0.2s ease;
+    }
+
+    .a11y-item:hover {
+      border-color: var(--border-subtle);
+      transform: translateY(-1px);
+    }
+
+    .a11y-item[aria-checked="true"] {
+      border-color: rgba(56, 211, 116, 0.55);
+      background: var(--bg-surface);
+    }
+
+    .a11y-item-copy strong {
+      display: block;
+      font-size: 13.5px;
+      font-weight: 600;
+      color: var(--ink-primary);
+      margin-bottom: 2px;
+    }
+
+    .a11y-item-copy small {
+      display: block;
+      font-size: 11.5px;
+      line-height: 1.35;
+      color: var(--ink-muted);
+    }
+
+    .a11y-switch {
+      width: 38px;
+      height: 22px;
+      border-radius: 9999px;
+      background: var(--border-subtle);
+      position: relative;
+      flex-shrink: 0;
+      transition: background 0.2s ease;
+    }
+
+    .a11y-switch::after {
+      content: "";
+      position: absolute;
+      top: 3px;
+      left: 3px;
+      width: 16px;
+      height: 16px;
+      border-radius: 50%;
+      background: #FFFFFF;
+      box-shadow: 0 1px 4px rgba(0, 0, 0, 0.2);
+      transition: transform 0.2s var(--transition-smooth);
+    }
+
+    .a11y-item[aria-checked="true"] .a11y-switch {
+      background: var(--accent-green);
+    }
+
+    .a11y-item[aria-checked="true"] .a11y-switch::after {
+      transform: translateX(16px);
+    }
+
+    .a11y-reset {
+      width: 100%;
+      margin-top: 10px;
+      padding: 9px 12px;
+      border-radius: 9999px;
+      border: 1px dashed var(--border-dashed);
+      font-size: 11.5px;
+      font-weight: 600;
+      color: var(--ink-secondary);
+      transition: all 0.2s ease;
+    }
+
+    .a11y-reset:hover {
+      border-style: solid;
+      border-color: var(--ink-primary);
+      color: var(--ink-primary);
+    }
+
+    .a11y-launcher {
+      box-shadow: 0 10px 28px rgba(0, 0, 0, 0.16);
+      padding: 11px 18px;
+    }
+
+    .a11y-badge {
+      display: none;
+      align-items: center;
+      justify-content: center;
+      min-width: 18px;
+      height: 18px;
+      padding-inline: 5px;
+      border-radius: 9999px;
+      background: var(--accent-green);
+      color: #141414;
+      font-size: 11px;
+      font-weight: 700;
+    }
+
+    .a11y-badge.active {
+      display: inline-flex;
+    }
+
+    /* ==========================================================================
        RESPONSIVE BREAKPOINTS
        ========================================================================== */
     @media (max-width: 1024px) {
@@ -1493,6 +1832,21 @@
 
       .nav-links.mobile-open {
         display: flex;
+      }
+
+      html.a11y-dark .nav-links {
+        background: rgba(18, 19, 22, 0.96);
+      }
+
+      .a11y-dock {
+        left: 16px;
+        bottom: 16px;
+      }
+
+      .toast {
+        top: 96px;
+        bottom: auto;
+        right: 16px;
       }
 
       .mobile-toggle {
@@ -2166,6 +2520,56 @@
     </div>
   </div>
 
+  <!-- Reading Spotlight & Comfort Lab Accessibility Dock -->
+  <div class="a11y-ruler" id="a11yRuler" aria-hidden="true"></div>
+  <div class="a11y-dock" id="a11yDock">
+    <div class="a11y-panel" id="a11yPanel" role="dialog" aria-label="Comfort Lab accessibility controls">
+      <div class="a11y-panel-head">
+        <div>
+          <div class="a11y-panel-kicker">Comfort Lab • Accessibility</div>
+          <div class="a11y-panel-sub">Pick your survival gear for browsing.</div>
+        </div>
+        <button class="a11y-panel-close" id="a11yClose" type="button" aria-label="Close Comfort Lab">×</button>
+      </div>
+      <div class="a11y-list">
+        <button class="a11y-item" type="button" role="switch" aria-checked="false" data-a11y="dark">
+          <span class="a11y-item-copy">
+            <strong>3 AM Debugging Mode</strong>
+            <small>Dark theme. Blame the bugs on the night.</small>
+          </span>
+          <span class="a11y-switch" aria-hidden="true"></span>
+        </button>
+        <button class="a11y-item" type="button" role="switch" aria-checked="false" data-a11y="bigText">
+          <span class="a11y-item-copy">
+            <strong>I Forgot My Glasses</strong>
+            <small>20% larger text for zero-squint reading.</small>
+          </span>
+          <span class="a11y-switch" aria-hidden="true"></span>
+        </button>
+        <button class="a11y-item" type="button" role="switch" aria-checked="false" data-a11y="calm">
+          <span class="a11y-item-copy">
+            <strong>Motion Sickness Shield</strong>
+            <small>Freezes moving dots, blurs &amp; animations.</small>
+          </span>
+          <span class="a11y-switch" aria-hidden="true"></span>
+        </button>
+        <button class="a11y-item" type="button" role="switch" aria-checked="false" data-a11y="ruler">
+          <span class="a11y-item-copy">
+            <strong>Dramatic Spotlight</strong>
+            <small>A reading ruler that follows your cursor.</small>
+          </span>
+          <span class="a11y-switch" aria-hidden="true"></span>
+        </button>
+      </div>
+      <button class="a11y-reset" id="a11yReset" type="button" hidden>Panic reset (back to defaults)</button>
+    </div>
+    <button class="btn-pill-dark a11y-launcher" id="a11yLauncher" type="button" aria-expanded="false" aria-controls="a11yPanel">
+      <span class="status-dot"></span>
+      <span>Comfort Lab</span>
+      <span class="a11y-badge" id="a11yBadge">0</span>
+    </button>
+  </div>
+
   <!-- Notification Toast -->
   <div class="toast" id="toast">
     <span class="status-dot"></span>
@@ -2243,32 +2647,40 @@
 
           topoCtx.beginPath();
           topoCtx.arc(baseX, baseY + liftY, radius, 0, Math.PI * 2);
-          topoCtx.fillStyle = `rgba(20, 20, 20, ${alpha.toFixed(3)})`;
+          const dotRgb = document.documentElement.classList.contains('a11y-dark') ? '242, 240, 234' : '20, 20, 20';
+          topoCtx.fillStyle = `rgba(${dotRgb}, ${alpha.toFixed(3)})`;
           topoCtx.fill();
         }
       }
     }
 
+    function isMotionPaused() {
+      return prefersReducedMotion || document.documentElement.classList.contains('a11y-calm');
+    }
+
     let lastFrameTime = performance.now();
+    let topoLoopRunning = false;
     function animateTopoGrid(now) {
       const dt = Math.min((now - lastFrameTime) / 1000, 0.05);
       lastFrameTime = now;
 
-      if (!prefersReducedMotion) {
+      if (!isMotionPaused()) {
         topoTime += dt * 0.85;
       }
 
       renderTopoDots();
 
-      if (!prefersReducedMotion) {
+      if (!isMotionPaused()) {
         requestAnimationFrame(animateTopoGrid);
+      } else {
+        topoLoopRunning = false;
       }
     }
 
     resizeTopoCanvas();
     window.addEventListener('resize', () => {
       resizeTopoCanvas();
-      if (prefersReducedMotion) renderTopoDots();
+      if (isMotionPaused()) renderTopoDots();
     });
 
     window.addEventListener('pointermove', (e) => {
@@ -2281,7 +2693,12 @@
       pointerY = -9999;
     });
 
-    requestAnimationFrame(animateTopoGrid);
+    if (!isMotionPaused()) {
+      topoLoopRunning = true;
+      requestAnimationFrame(animateTopoGrid);
+    } else {
+      renderTopoDots();
+    }
 
     // =========================================================================
     // 2. SCROLLING BLURRY REVEAL OBSERVER
@@ -2320,7 +2737,7 @@
         siteHeader.classList.remove('scrolled');
       }
 
-      if (!prefersReducedMotion) {
+      if (!isMotionPaused()) {
         const heroHeight = heroShell.offsetHeight || 700;
         const progress = Math.min(Math.max((currentScrollY - 60) / (heroHeight * 0.75), 0), 1);
         const blurPx = (progress * 10).toFixed(2);
@@ -2483,11 +2900,13 @@
       });
     });
 
+    let toastTimer;
     function showToast(message) {
       const toast = document.getElementById('toast');
       document.getElementById('toastText').textContent = message;
       toast.classList.add('show');
-      setTimeout(() => toast.classList.remove('show'), 3200);
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => toast.classList.remove('show'), 3200);
     }
 
     function handleFormSubmit(e, source) {
@@ -2496,6 +2915,134 @@
       closeModal('contactModal');
       showToast(`Thanks! Your ${source} message for Adithyan was submitted.`);
     }
+
+    // =========================================================================
+    // 5. COMFORT LAB (ACCESSIBILITY CONTROLS)
+    // =========================================================================
+    const A11Y_STORAGE_KEY = 'portfolio_a11y_v1';
+    const a11yClassMap = {
+      dark: 'a11y-dark',
+      bigText: 'a11y-big-text',
+      calm: 'a11y-calm',
+      ruler: 'a11y-ruler'
+    };
+    const a11yMessages = {
+      dark: ['3 AM Debugging Mode on. Your corneas thank you.', 'Sunlit Studio Mode restored. Squint responsibly.'],
+      bigText: ['Specs engaged. Text is now 20% louder.', 'Text shrunk back to regular human size.'],
+      calm: ['Animations frozen. Even the dots are taking a nap.', 'Topographic dots are back on the treadmill.'],
+      ruler: ['Dramatic spotlight active. You are the main character now.', 'Spotlight off. Back to regular lighting.']
+    };
+
+    const a11yState = { dark: false, bigText: false, calm: false, ruler: false };
+    const a11yLauncher = document.getElementById('a11yLauncher');
+    const a11yPanel = document.getElementById('a11yPanel');
+    const a11yClose = document.getElementById('a11yClose');
+    const a11yReset = document.getElementById('a11yReset');
+    const a11yBadge = document.getElementById('a11yBadge');
+    const a11yRuler = document.getElementById('a11yRuler');
+    const a11ySwitches = document.querySelectorAll('[data-a11y]');
+
+    function applyA11yState(save = true) {
+      let activeCount = 0;
+      Object.keys(a11yClassMap).forEach(key => {
+        const on = Boolean(a11yState[key]);
+        document.documentElement.classList.toggle(a11yClassMap[key], on);
+        if (on) activeCount++;
+      });
+
+      a11ySwitches.forEach(btn => {
+        btn.setAttribute('aria-checked', String(Boolean(a11yState[btn.dataset.a11y])));
+      });
+
+      a11yBadge.textContent = String(activeCount);
+      a11yBadge.classList.toggle('active', activeCount > 0);
+      a11yReset.hidden = activeCount === 0;
+
+      if (isMotionPaused()) {
+        heroShell.style.filter = '';
+        heroShell.style.opacity = '';
+        heroShell.style.transform = '';
+        revealElements.forEach(el => el.classList.add('is-visible'));
+        renderTopoDots();
+      } else {
+        if (!topoLoopRunning) {
+          topoLoopRunning = true;
+          lastFrameTime = performance.now();
+          requestAnimationFrame(animateTopoGrid);
+        }
+        updateScrollEffects();
+      }
+
+      if (save) {
+        try {
+          localStorage.setItem(A11Y_STORAGE_KEY, JSON.stringify(a11yState));
+        } catch {}
+      }
+    }
+
+    try {
+      const saved = JSON.parse(localStorage.getItem(A11Y_STORAGE_KEY) || '{}');
+      Object.keys(a11yState).forEach(k => {
+        if (typeof saved[k] === 'boolean') a11yState[k] = saved[k];
+      });
+    } catch {}
+    applyA11yState(false);
+
+    function toggleA11yPanel(forceOpen) {
+      const open = typeof forceOpen === 'boolean' ? forceOpen : !a11yPanel.classList.contains('open');
+      a11yPanel.classList.toggle('open', open);
+      a11yLauncher.setAttribute('aria-expanded', String(open));
+    }
+
+    a11yLauncher.addEventListener('click', () => toggleA11yPanel());
+    a11yClose.addEventListener('click', () => {
+      toggleA11yPanel(false);
+      a11yLauncher.focus();
+    });
+
+    a11ySwitches.forEach(btn => {
+      btn.addEventListener('click', () => {
+        const key = btn.dataset.a11y;
+        a11yState[key] = !a11yState[key];
+        applyA11yState(true);
+        const [onMsg, offMsg] = a11yMessages[key];
+        showToast(a11yState[key] ? onMsg : offMsg);
+      });
+    });
+
+    a11yReset.addEventListener('click', () => {
+      Object.keys(a11yState).forEach(k => { a11yState[k] = false; });
+      applyA11yState(true);
+      showToast('Everything reset. Fresh slate, zero chaos.');
+    });
+
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape' && a11yPanel.classList.contains('open')) {
+        toggleA11yPanel(false);
+        a11yLauncher.focus();
+      }
+    });
+
+    document.addEventListener('click', (e) => {
+      if (a11yPanel.classList.contains('open') && !e.target.closest('#a11yDock')) {
+        toggleA11yPanel(false);
+      }
+    });
+
+    window.addEventListener('pointermove', (e) => {
+      if (a11yState.ruler) {
+        a11yRuler.style.top = `${e.clientY}px`;
+      }
+    }, { passive: true });
+
+    document.addEventListener('focusin', (e) => {
+      if (a11yState.ruler && e.target && typeof e.target.getBoundingClientRect === 'function') {
+        const rect = e.target.getBoundingClientRect();
+        if (rect.height > 0) {
+          a11yRuler.style.top = `${rect.top + rect.height / 2}px`;
+        }
+      }
+    });
   </script>
 </body>
 </html>
