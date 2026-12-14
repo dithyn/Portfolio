@@ -1,0 +1,6 @@
+{
+  "name": "Noa Ellsworth",
+  "description": "A point cloud portrait of a botanist, built from 66,000 dots. Move the light.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

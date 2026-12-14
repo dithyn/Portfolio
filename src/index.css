@@ -1,0 +1,423 @@
+@import "tailwindcss";
+
+@font-face {
+  font-family: "Geist";
+  src: url("https://fonts.gstatic.com/s/geist/v5/gyByhwUxId8gMEwcGFU.woff2") format("woff2");
+  font-weight: 100 900;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Geist Mono";
+  src: url("https://fonts.gstatic.com/s/geistmono/v6/or3nQ6H-1_WfwkMZI_qYFrcdmg.woff2") format("woff2");
+  font-weight: 100 900;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Instrument Serif";
+  src: url("https://fonts.gstatic.com/s/instrumentserif/v5/jizBRFtNs2ka5fXjeivQ4LroWlx-6zUTjg.woff2") format("woff2");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+:root {
+  --color-night: #0f110d;
+  --color-paper: #f0e5c8;
+  --color-dots: #c9d4b8;
+  --color-tech: #7fa8a3;
+  --color-muted: #7f8a6a;
+  --color-surface: #fff;
+  --color-ink: #111;
+  --color-line: #1111111a;
+  --font-sans: "Geist", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "Geist Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+  --font-serif: "Instrument Serif", Georgia, "Times New Roman", serif;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html,
+body,
+#root {
+  margin: 0;
+  height: 100%;
+  background: var(--color-night);
+}
+
+body {
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+.page {
+  position: fixed;
+  inset: 0;
+  overflow: hidden;
+  background: var(--color-night);
+  color: var(--color-paper);
+  cursor: crosshair;
+  touch-action: none;
+}
+
+.page[data-phase="ready"] {
+  cursor: none;
+}
+
+.page[data-modal="open"] {
+  cursor: auto;
+}
+
+.page::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='240'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix type='matrix' values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 1.7 0 0 0 -0.6'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")
+    repeat;
+  filter: invert(1);
+  opacity: 0.05;
+}
+
+.stage {
+  position: absolute;
+  inset: 0;
+}
+
+.stage canvas {
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
+/* Loader */
+.loader {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  pointer-events: none;
+  transition: opacity 0.5s 0.15s;
+}
+
+.page[data-phase="ready"] .loader {
+  opacity: 0;
+}
+
+.loader-ring {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  translate: -50% -50%;
+  width: 220px;
+  height: 220px;
+  overflow: visible;
+}
+
+.loader-ring circle {
+  fill: color-mix(in srgb, var(--color-paper) 18%, transparent);
+  r: 1.6px;
+  transition: fill 0.25s, r 0.25s;
+}
+
+.loader-ring circle[data-on] {
+  fill: var(--color-paper);
+  r: 2.2px;
+}
+
+.loader-count {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  translate: -50% -60%;
+  font-family: var(--font-mono);
+  font-size: 34px;
+  letter-spacing: 0.02em;
+  font-variant-numeric: tabular-nums;
+  line-height: 1;
+  white-space: nowrap;
+}
+
+.loader[data-error="true"] .loader-count {
+  font-size: clamp(18px, 4.5vw, 24px);
+}
+
+.loader-label {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  translate: -50% 26px;
+  font-family: var(--font-mono);
+  font-size: 11px;
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+  opacity: 0.5;
+  white-space: nowrap;
+}
+
+/* Editorial typography overlays */
+.logo,
+.name,
+.tagline,
+.hint {
+  opacity: 0;
+  margin: 0;
+  position: absolute;
+  transition:
+    opacity 0.9s,
+    translate 0.9s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.name,
+.tagline {
+  font-family: var(--font-sans);
+  font-weight: 400;
+  font-size: clamp(17px, 1.6vw, 24px);
+  letter-spacing: -0.01em;
+  top: 50%;
+  translate: 0 calc(10px - 50%);
+  pointer-events: none;
+  line-height: 1.2;
+}
+
+.name {
+  left: clamp(20px, 4vw, 64px);
+}
+
+.tagline {
+  right: clamp(20px, 4vw, 64px);
+  color: var(--color-muted);
+  transition-delay: 0.12s;
+  max-width: min(26ch, 26vw);
+  text-align: right;
+  text-wrap: balance;
+}
+
+.page[data-phase="ready"] .name,
+.page[data-phase="ready"] .tagline {
+  opacity: 1;
+  translate: 0 -50%;
+}
+
+.logo {
+  font-family: var(--font-serif);
+  font-size: 26px;
+  font-weight: 400;
+  line-height: 1;
+  color: inherit;
+  text-decoration: none;
+  top: 20px;
+  left: clamp(20px, 4vw, 64px);
+}
+
+.page[data-phase="ready"] .logo {
+  opacity: 0.9;
+}
+
+.logo:hover,
+.logo:focus-visible {
+  opacity: 1;
+  text-decoration: underline;
+  text-underline-offset: 4px;
+  outline: none;
+}
+
+.hint {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+  white-space: nowrap;
+  bottom: 22px;
+  left: 50%;
+  translate: -50% 10px;
+  transition-delay: 0.5s;
+  pointer-events: none;
+}
+
+.page[data-phase="ready"] .hint {
+  opacity: 0.45;
+  translate: -50% 0;
+}
+
+/* Pill */
+@keyframes pill-in {
+  0% {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.pill {
+  position: fixed;
+  bottom: 20px;
+  left: 20px;
+  z-index: 7;
+  background: var(--color-surface);
+  color: var(--color-ink);
+  font-family: var(--font-mono);
+  font-size: 12px;
+  letter-spacing: 0.04em;
+  line-height: 1.2;
+  padding: 8px 12px;
+  border-radius: 6px;
+  text-decoration: none;
+  box-shadow:
+    0 0 0 1px var(--color-line),
+    0 10px 24px -12px #0006;
+  animation: pill-in 0.6s 4s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.pill:focus-visible {
+  outline: 2px solid var(--color-paper);
+  outline-offset: 3px;
+}
+
+/* Colophon sheet (only mounted when user clicks the pill) */
+.colophon-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 20;
+  display: grid;
+  place-items: center;
+  padding: 20px;
+  background: rgba(15, 17, 13, 0.78);
+  cursor: auto;
+}
+
+.colophon-card {
+  width: min(520px, 100%);
+  background: #141712;
+  color: var(--color-paper);
+  border: 1px solid color-mix(in srgb, var(--color-paper) 14%, transparent);
+  border-radius: 10px;
+  padding: 28px;
+  box-shadow: 0 24px 64px -16px rgba(0, 0, 0, 0.7);
+}
+
+.colophon-head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 16px;
+  margin-bottom: 18px;
+}
+
+.colophon-title {
+  margin: 0;
+  font-family: var(--font-serif);
+  font-size: 26px;
+  font-weight: 400;
+  color: var(--color-paper);
+}
+
+.colophon-close {
+  background: transparent;
+  border: 1px solid color-mix(in srgb, var(--color-paper) 20%, transparent);
+  color: var(--color-paper);
+  font-family: var(--font-mono);
+  font-size: 11px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  padding: 6px 10px;
+  border-radius: 5px;
+  cursor: pointer;
+}
+
+.colophon-close:hover,
+.colophon-close:focus-visible {
+  border-color: var(--color-paper);
+  outline: none;
+}
+
+.colophon-body {
+  display: grid;
+  gap: 12px;
+  font-size: 14px;
+  line-height: 1.6;
+  color: color-mix(in srgb, var(--color-dots) 86%, transparent);
+}
+
+.colophon-body p {
+  margin: 0;
+}
+
+.colophon-specs {
+  margin-top: 18px;
+  padding-top: 14px;
+  border-top: 1px solid color-mix(in srgb, var(--color-paper) 10%, transparent);
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px 16px;
+  font-family: var(--font-mono);
+  font-size: 11px;
+  letter-spacing: 0.04em;
+  color: var(--color-muted);
+}
+
+.colophon-specs strong {
+  display: block;
+  color: var(--color-paper);
+  font-weight: 400;
+  margin-top: 2px;
+}
+
+/* Mobile breakpoints */
+@media (max-width: 700px) {
+  .name,
+  .tagline {
+    font-size: 16px;
+    top: 72px;
+    translate: 0 10px;
+  }
+
+  .tagline {
+    max-width: 54vw;
+  }
+
+  .page[data-phase="ready"] .name,
+  .page[data-phase="ready"] .tagline {
+    translate: 0 0;
+  }
+
+  .hint {
+    bottom: 60px;
+  }
+}
+
+@media (max-width: 600px) {
+  .pill {
+    padding: 6px 9px;
+    font-size: 11px;
+    bottom: 12px;
+    left: auto;
+    right: 12px;
+  }
+}
+
+/* Reduced motion */
+@media (prefers-reduced-motion: reduce) {
+  .loader,
+  .logo,
+  .name,
+  .tagline,
+  .hint {
+    transition: none;
+  }
+
+  .pill {
+    animation: none;
+  }
+}
