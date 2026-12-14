@@ -51,13 +51,14 @@
       color: var(--ink-primary);
       font-family: var(--font-sans);
       -webkit-font-smoothing: antialiased;
+      overflow-x: clip;
     }
 
     body {
       background-color: var(--bg-canvas);
       color: var(--ink-primary);
       line-height: 1.5;
-      overflow-x: hidden;
+      overflow-x: clip;
       position: relative;
     }
 
@@ -1025,6 +1026,11 @@
       padding-right: 40px;
     }
 
+    .pm-head > div {
+      min-width: 0;
+      flex: 1;
+    }
+
     .pm-logo {
       width: 56px;
       height: 56px;
@@ -1336,8 +1342,6 @@
       -webkit-backdrop-filter: blur(8px);
       z-index: 200;
       display: none;
-      align-items: flex-start;
-      justify-content: center;
       padding: 16px;
       overflow-y: auto;
       -webkit-overflow-scrolling: touch;
@@ -1355,7 +1359,9 @@
     .modal-card {
       width: 100%;
       max-width: 580px;
-      margin: auto 0;
+      margin: auto;
+      flex-shrink: 0;
+      overflow-x: hidden;
       background: var(--bg-surface);
       border-radius: 28px;
       padding: 36px;
@@ -2023,9 +2029,15 @@
       .service-body-inner {
         padding-left: 0;
       }
+    }
+
+    @media (max-width: 600px) {
+      .modal-backdrop {
+        padding: 14px;
+      }
 
       .modal-card {
-        padding: 24px 20px;
+        padding: 24px 18px;
         border-radius: 24px;
       }
 
