@@ -387,9 +387,9 @@
 
     .hero-grid {
       display: grid;
-      grid-template-columns: 1fr auto 1fr;
+      grid-template-columns: minmax(290px, 1fr) auto minmax(160px, 1fr);
       align-items: stretch;
-      gap: clamp(28px, 3.5vw, 56px);
+      gap: clamp(24px, 3.2vw, 52px);
       margin-block: auto;
       padding-block: 14px 20px;
     }
@@ -402,6 +402,8 @@
       flex-direction: column;
       justify-content: space-between;
       padding-block: 18px;
+      position: relative;
+      z-index: 2;
     }
 
     .hero-eyebrow {
@@ -532,45 +534,53 @@
       transform: translate(3px, -3px);
     }
 
-    /* Center Column: Scaled Tall Oval Portrait */
+    /* Center Column: Frameless Editorial Portrait */
     .hero-center {
       justify-self: center;
+      align-self: stretch;
       display: flex;
       justify-content: center;
-      align-items: center;
-    }
-
-    .portrait-frame {
-      height: clamp(430px, min(46vw, 70vh), 650px);
-      aspect-ratio: 415 / 580;
-      width: auto;
-      max-width: 100%;
-      border-radius: 9999px;
-      background: var(--bg-surface);
-      padding: clamp(16px, 1.6vw, 22px);
-      box-shadow: 0 6px 40px rgba(20, 20, 20, 0.05);
-    }
-
-    .portrait-inner {
-      width: 100%;
-      height: 100%;
-      border-radius: 9999px;
-      overflow: hidden;
-      background: #2C2E29;
+      align-items: flex-end;
       position: relative;
+      z-index: 1;
+      pointer-events: none;
     }
 
-    .portrait-inner img {
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-      object-position: 48% 30%;
+    .hero-portrait {
+      position: relative;
+      width: min(clamp(340px, 35vw, 520px), 68vh);
+      aspect-ratio: 658 / 706;
+      max-width: 100%;
+      margin-bottom: -84px;
+      overflow: hidden;
+      -webkit-mask-image: linear-gradient(
+        to bottom,
+        #000 0%,
+        #000 72%,
+        rgba(0, 0, 0, 0.65) 85%,
+        rgba(0, 0, 0, 0.18) 95%,
+        transparent 100%
+      );
+      mask-image: linear-gradient(
+        to bottom,
+        #000 0%,
+        #000 72%,
+        rgba(0, 0, 0, 0.65) 85%,
+        rgba(0, 0, 0, 0.18) 95%,
+        transparent 100%
+      );
+    }
+
+    .hero-portrait img {
+      position: absolute;
+      width: 138.45%;
+      height: auto;
+      max-width: none;
+      left: -34.5%;
+      top: -29.04%;
       display: block;
-      transition: transform 0.7s var(--transition-smooth);
-    }
-
-    .portrait-frame:hover .portrait-inner img {
-      transform: scale(1.035);
+      user-select: none;
+      -webkit-user-drag: none;
     }
 
     .portrait-fallback {
@@ -582,6 +592,7 @@
       justify-content: center;
       padding: 24px;
       text-align: center;
+      border-radius: 28px;
       background: #E4E2DA;
       color: var(--ink-primary);
     }
@@ -610,6 +621,8 @@
       justify-content: space-between;
       padding-block: 18px;
       text-align: right;
+      position: relative;
+      z-index: 2;
     }
 
     .stat-item {
@@ -643,6 +656,8 @@
       justify-content: space-between;
       gap: 24px;
       padding-top: 8px;
+      position: relative;
+      z-index: 2;
     }
 
     .hero-tagline {
@@ -656,6 +671,8 @@
       max-width: 420px;
       height: 1px;
       background: linear-gradient(90deg, transparent, rgba(20, 20, 20, 0.16), transparent);
+      opacity: 0;
+      pointer-events: none;
     }
 
     .social-row {
@@ -1824,6 +1841,15 @@
         gap: 40px;
       }
 
+      .hero-center {
+        align-self: center;
+      }
+
+      .hero-portrait {
+        width: min(400px, 76vw);
+        margin-bottom: 0;
+      }
+
       .hero-left {
         justify-self: center;
         max-width: 480px;
@@ -1980,8 +2006,8 @@
         display: none;
       }
 
-      .portrait-frame {
-        height: clamp(330px, 56vh, 460px);
+      .hero-portrait {
+        width: min(340px, 84vw);
       }
 
       .section {
@@ -2168,20 +2194,18 @@
             </button>
           </div>
 
-          <!-- Center Column (Oval Portrait Frame using profile.png) -->
+          <!-- Center Column (Frameless Portrait using hero.png) -->
           <div class="hero-center hero-intro" style="--intro-delay: 180ms;">
-            <div class="portrait-frame">
-              <div class="portrait-inner">
-                <img
-                  src="profile.jpg"
-                  alt="Adithyan T P — Portrait"
-                  decoding="async"
-                  onerror="this.style.display='none'; document.getElementById('portraitFallback').style.display='flex';"
-                />
-                <div class="portrait-fallback" id="portraitFallback">
-                  <span>AT</span>
-                  <small>Place <strong>profile.png</strong> in the root folder to display your photo.</small>
-                </div>
+            <div class="hero-portrait">
+              <img
+                src="hero.png"
+                alt="Adithyan T P — Portrait"
+                decoding="async"
+                onerror="this.style.display='none'; document.getElementById('portraitFallback').style.display='flex';"
+              />
+              <div class="portrait-fallback" id="portraitFallback">
+                <span>AT</span>
+                <small>Place <strong>hero.png</strong> in the root folder to display your photo.</small>
               </div>
             </div>
           </div>
