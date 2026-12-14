@@ -538,6 +538,7 @@
     .hero-center {
       justify-self: center;
       align-self: stretch;
+      width: clamp(300px, 31vw, 470px);
       display: flex;
       justify-content: center;
       align-items: flex-end;
@@ -548,9 +549,9 @@
 
     .hero-portrait {
       position: relative;
-      width: min(clamp(340px, 35vw, 520px), 68vh);
+      flex-shrink: 0;
+      width: min(clamp(390px, 41vw, 640px), 78vh);
       aspect-ratio: 658 / 706;
-      max-width: 100%;
       margin-bottom: -84px;
       overflow: hidden;
       -webkit-mask-image: linear-gradient(
@@ -1843,10 +1844,11 @@
 
       .hero-center {
         align-self: center;
+        width: auto;
       }
 
       .hero-portrait {
-        width: min(400px, 76vw);
+        width: min(480px, 84vw);
         margin-bottom: 0;
       }
 
@@ -2007,7 +2009,7 @@
       }
 
       .hero-portrait {
-        width: min(340px, 84vw);
+        width: min(410px, 90vw);
       }
 
       .section {
