@@ -168,12 +168,32 @@
       transform: translate(0, 0) scale(1);
     }
 
+    @keyframes heroIntroBlur {
+      from {
+        opacity: 0;
+        filter: blur(22px);
+        transform: translateY(20px) scale(0.95);
+      }
+      to {
+        opacity: 1;
+        filter: blur(0px);
+        transform: translateY(0) scale(1);
+      }
+    }
+
+    .hero-intro {
+      animation: heroIntroBlur 1.35s var(--transition-smooth) var(--intro-delay, 0ms) both;
+      will-change: opacity, filter, transform;
+    }
+
     @media (prefers-reduced-motion: reduce) {
-      [data-reveal] {
+      [data-reveal],
+      .hero-intro {
         opacity: 1;
         filter: none;
         transform: none;
         transition: none;
+        animation: none !important;
       }
     }
 
@@ -1661,11 +1681,13 @@
     }
 
     /* Freeze the Vibes (Calm / Reduced Motion) */
-    body.a11y-calm [data-reveal] {
+    body.a11y-calm [data-reveal],
+    body.a11y-calm .hero-intro {
       opacity: 1 !important;
       filter: none !important;
       transform: none !important;
       transition: none !important;
+      animation: none !important;
     }
 
     body.a11y-calm .hero-shell {
@@ -2099,7 +2121,7 @@
         <div class="hero-grid">
 
           <!-- Left Column -->
-          <div class="hero-left" data-reveal="left" style="--reveal-delay: 40ms;">
+          <div class="hero-left hero-intro" style="--intro-delay: 60ms;">
             <div>
               <div class="hero-eyebrow">Computer Science • CUSAT</div>
               <h1 class="hero-title-sans">App &amp; AI</h1>
@@ -2127,7 +2149,7 @@
           </div>
 
           <!-- Center Column (Oval Portrait Frame using profile.png) -->
-          <div class="hero-center" data-reveal="scale" style="--reveal-delay: 120ms;">
+          <div class="hero-center hero-intro" style="--intro-delay: 180ms;">
             <div class="portrait-frame">
               <div class="portrait-inner">
                 <img
@@ -2144,7 +2166,7 @@
           </div>
 
           <!-- Right Column (Metrics from Resume) -->
-          <div class="hero-right" data-reveal="right" style="--reveal-delay: 180ms;">
+          <div class="hero-right hero-intro" style="--intro-delay: 280ms;">
             <div class="stat-item">
               <span class="stat-label">CGPA<br />At CUSAT</span>
               <span class="stat-value">8.91</span>
@@ -2166,7 +2188,7 @@
         </div>
 
         <!-- Hero Bottom Bar -->
-        <div class="hero-bottom" data-reveal style="--reveal-delay: 240ms;">
+        <div class="hero-bottom hero-intro" style="--intro-delay: 380ms;">
           <p class="hero-tagline">Kochi, Kerala — Crafting user-focused apps, APIs &amp; intelligent AI systems.</p>
           <div class="hero-divider-fade" aria-hidden="true"></div>
           <div class="social-row">
