@@ -1314,10 +1314,12 @@
       background: rgba(20, 20, 20, 0.45);
       backdrop-filter: blur(8px);
       -webkit-backdrop-filter: blur(8px);
-      z-index: 100;
+      z-index: 150;
       display: none;
       place-items: center;
-      padding: 20px;
+      padding: 16px;
+      overflow-y: auto;
+      -webkit-overflow-scrolling: touch;
     }
 
     .modal-backdrop.open {
@@ -1327,6 +1329,10 @@
     .modal-card {
       width: 100%;
       max-width: 580px;
+      max-height: calc(100dvh - 32px);
+      overflow-y: auto;
+      -webkit-overflow-scrolling: touch;
+      overscroll-behavior: contain;
       background: var(--bg-surface);
       border-radius: 28px;
       padding: 36px;
@@ -1400,7 +1406,7 @@
       display: flex;
       align-items: center;
       gap: 10px;
-      z-index: 120;
+      z-index: 160;
       opacity: 0;
       filter: blur(8px);
       transform: translateY(10px);
@@ -1987,6 +1993,31 @@
 
       .service-body-inner {
         padding-left: 0;
+      }
+
+      .modal-card {
+        padding: 26px 20px;
+        border-radius: 24px;
+      }
+
+      .modal-close {
+        top: 16px;
+        right: 16px;
+      }
+
+      .pm-head {
+        gap: 12px;
+        padding-right: 36px;
+      }
+
+      .pm-logo {
+        width: 48px;
+        height: 48px;
+        border-radius: 13px;
+      }
+
+      #projectModalTitle {
+        font-size: 24px !important;
       }
     }
   </style>
@@ -3012,7 +3043,10 @@
     }
 
     function openModal(id) {
-      document.getElementById(id).classList.add('open');
+      const modal = document.getElementById(id);
+      modal.classList.add('open');
+      const card = modal.querySelector('.modal-card');
+      if (card) card.scrollTop = 0;
       document.body.style.overflow = 'hidden';
     }
 
