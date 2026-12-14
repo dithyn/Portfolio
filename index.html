@@ -537,27 +537,39 @@
       transform: translate(3px, -3px);
     }
 
-    /* Center Column: Frameless Editorial Portrait */
+    /* Center Column: Light Frameless Portrait + Dark Framed Portrait */
     .hero-center {
       justify-self: center;
       align-self: stretch;
       width: clamp(300px, 31vw, 470px);
-      display: flex;
-      justify-content: center;
-      align-items: flex-end;
+      display: grid;
+      grid-template-columns: 1fr;
+      grid-template-rows: 1fr;
+      justify-items: center;
+      align-items: center;
       position: relative;
       z-index: 1;
       pointer-events: none;
     }
 
     .hero-portrait {
+      grid-area: 1 / 1;
+      align-self: end;
       position: relative;
       flex-shrink: 0;
       width: min(clamp(430px, 45vw, 700px), 84vh);
       aspect-ratio: 1260 / 1478;
       margin-bottom: -92px;
-      transform: translateX(clamp(28px, 3.6vw, 56px));
+      transform: translateX(clamp(28px, 3.6vw, 56px)) scale(1);
+      opacity: 1;
+      filter: blur(0px);
+      visibility: visible;
       overflow: visible;
+      transition:
+        opacity 0.65s var(--transition-smooth),
+        filter 0.7s var(--transition-smooth),
+        transform 0.7s var(--transition-smooth),
+        visibility 0s linear 0s;
       -webkit-mask-image: linear-gradient(
         to bottom,
         #000 0%,
@@ -588,65 +600,56 @@
       -webkit-user-drag: none;
     }
 
-    /* Ambient Hero Background Bubbles */
-    .hero-bubbles {
-      position: absolute;
-      inset: 0;
-      overflow: hidden;
+    .portrait-frame {
+      grid-area: 1 / 1;
+      align-self: center;
+      height: clamp(430px, min(46vw, 70vh), 650px);
+      aspect-ratio: 415 / 580;
+      width: auto;
+      max-width: 100%;
+      border-radius: 9999px;
+      background: var(--bg-surface);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      padding: clamp(16px, 1.6vw, 22px);
+      box-shadow: 0 18px 50px rgba(0, 0, 0, 0.45);
+      opacity: 0;
+      filter: blur(18px);
+      transform: scale(0.94);
+      visibility: hidden;
       pointer-events: none;
-      z-index: 0;
+      transition:
+        opacity 0.65s var(--transition-smooth),
+        filter 0.7s var(--transition-smooth),
+        transform 0.7s var(--transition-smooth),
+        visibility 0s linear 0.7s;
     }
 
-    .hero-bubble {
-      position: absolute;
-      left: var(--left);
-      top: var(--top);
-      width: var(--size);
-      height: var(--size);
-      border-radius: 50%;
-      opacity: var(--opacity, 0.72);
-      filter: blur(var(--blur, 0px));
-      background: radial-gradient(
-        circle at 68% 32%,
-        rgba(255, 255, 255, 0.72) 0%,
-        rgba(255, 255, 255, 0.18) 22%,
-        rgba(20, 20, 20, 0.025) 62%,
-        rgba(20, 20, 20, 0.09) 100%
-      );
-      border: 1px solid rgba(20, 20, 20, 0.14);
-      box-shadow:
-        inset 3px 3px 10px rgba(255, 255, 255, 0.65),
-        inset -4px -5px 12px rgba(20, 20, 20, 0.08),
-        0 6px 20px rgba(20, 20, 20, 0.03);
-      animation: heroBubbleFloat var(--dur, 12s) ease-in-out var(--delay, 0s) infinite alternate;
-      will-change: transform;
+    .portrait-inner {
+      width: 100%;
+      height: 100%;
+      border-radius: 9999px;
+      overflow: hidden;
+      background: #2C2E29;
+      position: relative;
     }
 
-    .hero-bubble::before {
-      content: "";
-      position: absolute;
-      top: 14%;
-      right: 16%;
-      width: 28%;
-      height: 16%;
-      border-radius: 50%;
-      background: rgba(255, 255, 255, 0.85);
-      transform: rotate(32deg);
-      filter: blur(0.6px);
+    .portrait-inner img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: 48% 30%;
+      display: block;
+      transition: transform 0.7s var(--transition-smooth);
     }
 
-    @keyframes heroBubbleFloat {
-      0% {
-        transform: translate3d(0, 0, 0) scale(1);
-      }
-      100% {
-        transform: translate3d(var(--dx, 10px), var(--dy, -18px), 0) scale(1.035);
-      }
+    .portrait-frame:hover .portrait-inner img {
+      transform: scale(1.035);
     }
 
     @media (prefers-reduced-motion: reduce) {
-      .hero-bubble {
-        animation: none;
+      .hero-portrait,
+      .portrait-frame {
+        transition: none;
       }
     }
 
@@ -1802,6 +1805,11 @@
       transform: none !important;
     }
 
+    body.a11y-calm .hero-portrait,
+    body.a11y-calm .portrait-frame {
+      transition: none !important;
+    }
+
     /* Night Owl Mode (Dark Theme) */
     body.a11y-dark {
       --bg-canvas: #131311;
@@ -1830,89 +1838,29 @@
       opacity: 0.14;
     }
 
-    body.a11y-dark .hero::before {
-      content: "";
-      position: absolute;
-      width: clamp(460px, 48vw, 780px);
-      height: clamp(460px, 48vw, 780px);
-      right: clamp(-60px, 2vw, 70px);
-      top: 46%;
-      transform: translateY(-50%);
-      border-radius: 50%;
-      background: radial-gradient(
-        circle,
-        rgba(242, 241, 236, 0.16) 0%,
-        rgba(229, 224, 213, 0.085) 34%,
-        rgba(227, 231, 223, 0.03) 58%,
-        transparent 74%
-      );
-      pointer-events: none;
-      z-index: 0;
-    }
-
     body.a11y-dark .hero-portrait {
-      -webkit-mask-image: linear-gradient(
-        to bottom,
-        #000 0%,
-        #000 58%,
-        rgba(0, 0, 0, 0.68) 72%,
-        rgba(0, 0, 0, 0.28) 84%,
-        rgba(0, 0, 0, 0.06) 94%,
-        transparent 100%
-      );
-      mask-image: linear-gradient(
-        to bottom,
-        #000 0%,
-        #000 58%,
-        rgba(0, 0, 0, 0.68) 72%,
-        rgba(0, 0, 0, 0.28) 84%,
-        rgba(0, 0, 0, 0.06) 94%,
-        transparent 100%
-      );
+      opacity: 0;
+      filter: blur(18px);
+      transform: translateX(clamp(28px, 3.6vw, 56px)) scale(0.95);
+      visibility: hidden;
+      transition:
+        opacity 0.65s var(--transition-smooth),
+        filter 0.7s var(--transition-smooth),
+        transform 0.7s var(--transition-smooth),
+        visibility 0s linear 0.7s;
     }
 
-    body.a11y-dark .hero-portrait img {
-      filter: brightness(0.68) contrast(1.1) sepia(0.06);
-      -webkit-mask-image: radial-gradient(
-        ellipse 46% 48% at 64% 46%,
-        #000 0%,
-        #000 56%,
-        rgba(0, 0, 0, 0.55) 78%,
-        rgba(0, 0, 0, 0.14) 92%,
-        transparent 100%
-      );
-      mask-image: radial-gradient(
-        ellipse 46% 48% at 64% 46%,
-        #000 0%,
-        #000 56%,
-        rgba(0, 0, 0, 0.55) 78%,
-        rgba(0, 0, 0, 0.14) 92%,
-        transparent 100%
-      );
-    }
-
-    body.a11y-dark .hero-bubble {
-      background: radial-gradient(
-        circle at 68% 32%,
-        rgba(242, 241, 236, 0.24) 0%,
-        rgba(242, 241, 236, 0.08) 26%,
-        rgba(242, 241, 236, 0.015) 62%,
-        rgba(242, 241, 236, 0.11) 100%
-      );
-      border-color: rgba(242, 241, 236, 0.20);
-      box-shadow:
-        inset 3px 3px 10px rgba(242, 241, 236, 0.18),
-        inset -4px -5px 12px rgba(0, 0, 0, 0.35),
-        0 8px 24px rgba(0, 0, 0, 0.22);
-    }
-
-    body.a11y-dark .hero-bubble::before {
-      background: rgba(242, 241, 236, 0.52);
-    }
-
-    body.a11y-calm .hero-bubble {
-      animation: none !important;
-      transform: none !important;
+    body.a11y-dark .portrait-frame {
+      opacity: 1;
+      filter: blur(0px);
+      transform: scale(1);
+      visibility: visible;
+      pointer-events: auto;
+      transition:
+        opacity 0.65s var(--transition-smooth),
+        filter 0.7s var(--transition-smooth),
+        transform 0.7s var(--transition-smooth),
+        visibility 0s linear 0s;
     }
 
     body.a11y-dark .project-card,
@@ -1999,9 +1947,14 @@
       }
 
       .hero-portrait {
+        align-self: center;
         width: min(520px, 88vw);
         margin-bottom: 0;
-        transform: none;
+        transform: scale(1);
+      }
+
+      body.a11y-dark .hero-portrait {
+        transform: scale(0.95);
       }
 
       .hero-left {
@@ -2164,8 +2117,8 @@
         width: min(440px, 92vw);
       }
 
-      .hero-bubble--desktop {
-        display: none;
+      .portrait-frame {
+        height: clamp(330px, 56vh, 460px);
       }
 
       .section {
@@ -2321,15 +2274,6 @@
          HERO SECTION
          ====================================================================== -->
     <section class="hero" id="home">
-      <div class="hero-bubbles" aria-hidden="true">
-        <span class="hero-bubble" style="--size: 86px; --left: 69%; --top: 15%; --opacity: 0.72; --blur: 0.4px; --dur: 13s; --delay: -2s; --dx: 10px; --dy: -18px;"></span>
-        <span class="hero-bubble" style="--size: 42px; --left: 76%; --top: 38%; --opacity: 0.8; --dur: 10s; --delay: -5s; --dx: -8px; --dy: -14px;"></span>
-        <span class="hero-bubble hero-bubble--desktop" style="--size: 112px; --left: 72%; --top: 63%; --opacity: 0.48; --blur: 2px; --dur: 16s; --delay: -4s; --dx: 12px; --dy: -20px;"></span>
-        <span class="hero-bubble" style="--size: 24px; --left: 64%; --top: 29%; --opacity: 0.75; --dur: 9s; --delay: -1s; --dx: 6px; --dy: -12px;"></span>
-        <span class="hero-bubble hero-bubble--desktop" style="--size: 64px; --left: 25%; --top: 11%; --opacity: 0.52; --blur: 1.4px; --dur: 14s; --delay: -6s; --dx: -10px; --dy: -16px;"></span>
-        <span class="hero-bubble" style="--size: 32px; --left: 30%; --top: 66%; --opacity: 0.65; --dur: 11s; --delay: -3s; --dx: 8px; --dy: -14px;"></span>
-        <span class="hero-bubble" style="--size: 18px; --left: 84%; --top: 24%; --opacity: 0.68; --dur: 8.5s; --delay: -2.5s; --dx: -6px; --dy: -10px;"></span>
-      </div>
       <div class="container hero-shell" id="heroShell">
         <div class="hero-grid">
 
@@ -2361,18 +2305,33 @@
             </button>
           </div>
 
-          <!-- Center Column (Frameless Portrait using hero.png) -->
+          <!-- Center Column (Light: hero.png frameless, Dark: profile.jpg framed) -->
           <div class="hero-center hero-intro" style="--intro-delay: 180ms;">
             <div class="hero-portrait">
               <img
                 src="hero.png"
                 alt="Adithyan T P — Portrait"
                 decoding="async"
-                onerror="this.style.display='none'; document.getElementById('portraitFallback').style.display='flex';"
+                onerror="this.style.display='none'; document.getElementById('heroPortraitFallback').style.display='flex';"
               />
-              <div class="portrait-fallback" id="portraitFallback">
+              <div class="portrait-fallback" id="heroPortraitFallback">
                 <span>AT</span>
                 <small>Place <strong>hero.png</strong> in the root folder to display your photo.</small>
+              </div>
+            </div>
+
+            <div class="portrait-frame">
+              <div class="portrait-inner">
+                <img
+                  src="profile.jpg"
+                  alt="Adithyan T P — Portrait"
+                  decoding="async"
+                  onerror="this.style.display='none'; document.getElementById('darkPortraitFallback').style.display='flex';"
+                />
+                <div class="portrait-fallback" id="darkPortraitFallback">
+                  <span>AT</span>
+                  <small>Place <strong>profile.jpg</strong> in the root folder to display your photo.</small>
+                </div>
               </div>
             </div>
           </div>
