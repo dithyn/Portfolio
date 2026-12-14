@@ -558,6 +558,22 @@
       margin-bottom: -84px;
       transform: translateX(clamp(28px, 3.6vw, 56px));
       overflow: visible;
+      -webkit-mask-image: linear-gradient(
+        to bottom,
+        #000 0%,
+        #000 74%,
+        rgba(0, 0, 0, 0.65) 86%,
+        rgba(0, 0, 0, 0.18) 95%,
+        transparent 100%
+      );
+      mask-image: linear-gradient(
+        to bottom,
+        #000 0%,
+        #000 74%,
+        rgba(0, 0, 0, 0.65) 86%,
+        rgba(0, 0, 0, 0.18) 95%,
+        transparent 100%
+      );
     }
 
     .hero-portrait img {
@@ -570,22 +586,6 @@
       display: block;
       user-select: none;
       -webkit-user-drag: none;
-      -webkit-mask-image: linear-gradient(
-        to bottom,
-        #000 0%,
-        #000 76%,
-        rgba(0, 0, 0, 0.65) 87%,
-        rgba(0, 0, 0, 0.18) 95%,
-        transparent 100%
-      );
-      mask-image: linear-gradient(
-        to bottom,
-        #000 0%,
-        #000 76%,
-        rgba(0, 0, 0, 0.65) 87%,
-        rgba(0, 0, 0, 0.18) 95%,
-        transparent 100%
-      );
     }
 
     .portrait-fallback {
@@ -1786,6 +1786,47 @@
       );
       pointer-events: none;
       z-index: 0;
+    }
+
+    body.a11y-dark .hero-portrait {
+      -webkit-mask-image: linear-gradient(
+        to bottom,
+        #000 0%,
+        #000 58%,
+        rgba(0, 0, 0, 0.68) 72%,
+        rgba(0, 0, 0, 0.28) 84%,
+        rgba(0, 0, 0, 0.06) 94%,
+        transparent 100%
+      );
+      mask-image: linear-gradient(
+        to bottom,
+        #000 0%,
+        #000 58%,
+        rgba(0, 0, 0, 0.68) 72%,
+        rgba(0, 0, 0, 0.28) 84%,
+        rgba(0, 0, 0, 0.06) 94%,
+        transparent 100%
+      );
+    }
+
+    body.a11y-dark .hero-portrait img {
+      filter: brightness(0.68) contrast(1.1) sepia(0.06);
+      -webkit-mask-image: radial-gradient(
+        ellipse 46% 48% at 64% 46%,
+        #000 0%,
+        #000 56%,
+        rgba(0, 0, 0, 0.55) 78%,
+        rgba(0, 0, 0, 0.14) 92%,
+        transparent 100%
+      );
+      mask-image: radial-gradient(
+        ellipse 46% 48% at 64% 46%,
+        #000 0%,
+        #000 56%,
+        rgba(0, 0, 0, 0.55) 78%,
+        rgba(0, 0, 0, 0.14) 92%,
+        transparent 100%
+      );
     }
 
     body.a11y-dark .project-card,
