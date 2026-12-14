@@ -543,7 +543,7 @@
       align-self: stretch;
       width: clamp(300px, 31vw, 470px);
       display: grid;
-      grid-template-columns: 1fr;
+      grid-template-columns: 100%;
       grid-template-rows: 1fr;
       justify-items: center;
       align-items: center;
@@ -553,6 +553,7 @@
     }
 
     .hero-portrait {
+      --portrait-shift: clamp(28px, 3.6vw, 56px);
       grid-area: 1 / 1;
       align-self: end;
       position: relative;
@@ -560,7 +561,7 @@
       width: min(clamp(430px, 45vw, 700px), 84vh);
       aspect-ratio: 1260 / 1478;
       margin-bottom: -92px;
-      transform: scale(1);
+      transform: translateX(var(--portrait-shift)) scale(1);
       opacity: 1;
       filter: blur(0px);
       visibility: visible;
@@ -1841,7 +1842,7 @@
     body.a11y-dark .hero-portrait {
       opacity: 0;
       filter: blur(18px);
-      transform: scale(0.95);
+      transform: translateX(var(--portrait-shift)) scale(0.95);
       visibility: hidden;
       transition:
         opacity 0.65s var(--transition-smooth),
@@ -1947,14 +1948,10 @@
       }
 
       .hero-portrait {
+        --portrait-shift: 0px;
         align-self: center;
         width: min(520px, 88vw);
         margin-bottom: 0;
-        transform: scale(1);
-      }
-
-      body.a11y-dark .hero-portrait {
-        transform: scale(0.95);
       }
 
       .hero-left {
