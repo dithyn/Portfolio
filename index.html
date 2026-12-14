@@ -374,6 +374,7 @@
       min-height: calc(100vh - 88px);
       display: flex;
       align-items: stretch;
+      position: relative;
     }
 
     .hero-shell {
@@ -381,6 +382,8 @@
       flex-direction: column;
       justify-content: space-between;
       width: 100%;
+      position: relative;
+      z-index: 1;
       will-change: filter, opacity, transform;
       transform-origin: center top;
     }
@@ -551,38 +554,39 @@
       position: relative;
       flex-shrink: 0;
       width: min(clamp(390px, 41vw, 640px), 78vh);
-      aspect-ratio: 658 / 706;
+      aspect-ratio: 1260 / 1478;
       margin-bottom: -84px;
-      transform: translateX(clamp(24px, 3.4vw, 52px));
-      overflow: hidden;
+      transform: translateX(clamp(28px, 3.6vw, 56px));
+      overflow: visible;
+    }
+
+    .hero-portrait img {
+      position: absolute;
+      width: 139.05%;
+      height: auto;
+      max-width: none;
+      left: -26.98%;
+      top: -18.61%;
+      display: block;
+      filter: blur(0.85px);
+      user-select: none;
+      -webkit-user-drag: none;
       -webkit-mask-image: linear-gradient(
         to bottom,
         #000 0%,
-        #000 72%,
-        rgba(0, 0, 0, 0.65) 85%,
+        #000 76%,
+        rgba(0, 0, 0, 0.65) 87%,
         rgba(0, 0, 0, 0.18) 95%,
         transparent 100%
       );
       mask-image: linear-gradient(
         to bottom,
         #000 0%,
-        #000 72%,
-        rgba(0, 0, 0, 0.65) 85%,
+        #000 76%,
+        rgba(0, 0, 0, 0.65) 87%,
         rgba(0, 0, 0, 0.18) 95%,
         transparent 100%
       );
-    }
-
-    .hero-portrait img {
-      position: absolute;
-      width: 138.45%;
-      height: auto;
-      max-width: none;
-      left: -34.5%;
-      top: -29.04%;
-      display: block;
-      user-select: none;
-      -webkit-user-drag: none;
     }
 
     .portrait-fallback {
@@ -1763,6 +1767,26 @@
 
     body.a11y-dark .ambient-orb {
       opacity: 0.14;
+    }
+
+    body.a11y-dark .hero::before {
+      content: "";
+      position: absolute;
+      width: clamp(460px, 48vw, 780px);
+      height: clamp(460px, 48vw, 780px);
+      right: clamp(-60px, 2vw, 70px);
+      top: 46%;
+      transform: translateY(-50%);
+      border-radius: 50%;
+      background: radial-gradient(
+        circle,
+        rgba(242, 241, 236, 0.16) 0%,
+        rgba(229, 224, 213, 0.085) 34%,
+        rgba(227, 231, 223, 0.03) 58%,
+        transparent 74%
+      );
+      pointer-events: none;
+      z-index: 0;
     }
 
     body.a11y-dark .project-card,
