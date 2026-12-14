@@ -4,6 +4,11 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Adithyan T P — Flutter, Software & AI/ML Developer</title>
+  <script>
+    if (!location.hash && 'scrollRestoration' in history) {
+      history.scrollRestoration = 'manual';
+    }
+  </script>
 
   <!-- Google Fonts -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -2906,6 +2911,13 @@
 
     revealElements.forEach(el => revealObserver.observe(el));
     revealVisibleOnScreen();
+
+    if (!location.hash) {
+      window.scrollTo({ top: 0, left: 0, behavior: 'instant' });
+      window.addEventListener('pageshow', () => {
+        if (!location.hash) window.scrollTo({ top: 0, left: 0, behavior: 'instant' });
+      });
+    }
 
     // Trigger opening hero blur animation after first paint so mobile browsers don't skip it while decoding fonts/images
     function startHeroIntro() {
