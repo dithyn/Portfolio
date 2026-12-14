@@ -80,6 +80,11 @@
       color: inherit;
     }
 
+    button:disabled {
+      opacity: 0.65;
+      cursor: wait;
+    }
+
     /* Master Alignment Container */
     .container {
       width: 100%;
@@ -2609,21 +2614,21 @@
             </div>
           </div>
 
-          <form class="contact-form" onsubmit="handleFormSubmit(event, 'Contact form')">
+          <form class="contact-form" onsubmit="handleFormSubmit(event, 'Contact Form')">
             <div class="form-row">
-              <input class="input-field" type="text" placeholder="Your Name" required />
-              <input class="input-field" type="email" placeholder="Email Address" required />
+              <input class="input-field" name="name" type="text" placeholder="Your Name" required />
+              <input class="input-field" name="email" type="email" placeholder="Email Address" required />
             </div>
             <div class="form-row">
-              <select class="input-field" aria-label="Topic">
-                <option value="sde">Software Engineering Role</option>
-                <option value="flutter">Flutter App Development</option>
-                <option value="aiml">AI / ML &amp; RAG Project</option>
-                <option value="collab">General Collaboration</option>
+              <select class="input-field" name="topic" aria-label="Topic">
+                <option value="Software Engineering Role">Software Engineering Role</option>
+                <option value="Flutter App Development">Flutter App Development</option>
+                <option value="AI / ML & RAG Project">AI / ML &amp; RAG Project</option>
+                <option value="General Collaboration">General Collaboration</option>
               </select>
-              <input class="input-field" type="text" placeholder="Company / Organization" />
+              <input class="input-field" name="company" type="text" placeholder="Company / Organization" />
             </div>
-            <textarea class="input-field" placeholder="Write your message here..." required></textarea>
+            <textarea class="input-field" name="message" placeholder="Write your message here..." required></textarea>
             <div>
               <button type="submit" class="btn-pill-dark" style="padding:14px 26px; font-size:13.5px;">
                 <span class="status-dot"></span>
@@ -2657,12 +2662,12 @@
         Start a <em>conversation.</em>
       </h3>
       <p style="font-size:13.5px; color:var(--ink-secondary); margin-bottom:20px;">
-        Email <strong>adithyantp47@gmail.com</strong>, call <strong>+91-8129404830</strong>, or send a quick note below.
+        Email <a href="mailto:adithyantp47@gmail.com" style="text-decoration:underline;"><strong>adithyantp47@gmail.com</strong></a>, call <a href="tel:+918129404830" style="text-decoration:underline;"><strong>+91-8129404830</strong></a>, or send a quick note below.
       </p>
       <form class="contact-form" onsubmit="handleFormSubmit(event, 'Quick Inquiry')">
-        <input class="input-field" type="text" placeholder="Your Name" required />
-        <input class="input-field" type="email" placeholder="Your Email" required />
-        <textarea class="input-field" placeholder="Tell me about the role or project..." required></textarea>
+        <input class="input-field" name="name" type="text" placeholder="Your Name" required />
+        <input class="input-field" name="email" type="email" placeholder="Your Email" required />
+        <textarea class="input-field" id="contactModalMessage" name="message" placeholder="Tell me about the role or project..." oninput="delete this.dataset.prefilled" required></textarea>
         <button type="submit" class="btn-pill-dark" style="justify-content:center; padding:14px;">
           <span class="status-dot"></span>
           <span>Send Message to Adithyan</span>
@@ -2690,7 +2695,7 @@
           <span class="status-dot"></span>
           <span id="pmDemoLabel">View App Presentation ↗</span>
         </a>
-        <button id="pmDiscussBtn" class="btn-pill-dark" onclick="closeModal('projectModal'); openModal('contactModal');">
+        <button id="pmDiscussBtn" class="btn-pill-dark" onclick="discussCurrentProject();">
           <span class="status-dot"></span>
           <span>Discuss this project</span>
         </button>
@@ -3090,8 +3095,11 @@
       }
     ];
 
+    let activeProjectTitle = '';
+
     function openProjectModal(index) {
       const p = projectsData[index];
+      activeProjectTitle = p.title;
       document.getElementById('pmKicker').textContent = p.kicker;
       document.getElementById('projectModalTitle').textContent = p.title;
       document.getElementById('pmBullets').innerHTML = p.bullets.map(b => `<li>${b}</li>`).join('');
@@ -3153,11 +3161,87 @@
       setTimeout(() => toast.classList.remove('show'), 3200);
     }
 
-    function handleFormSubmit(e, source) {
+    function discussCurrentProject() {
+      closeModal('projectModal');
+      const msgBox = document.getElementById('contactModalMessage');
+      if (msgBox && activeProjectTitle && (!msgBox.value.trim() || msgBox.dataset.prefilled === 'true')) {
+        msgBox.value = `Hi Adithyan, I would like to discuss your "${activeProjectTitle}" project.`;
+        msgBox.dataset.prefilled = 'true';
+      }
+      openModal('contactModal');
+    }
+
+    async function handleFormSubmit(e, source) {
       e.preventDefault();
-      e.target.reset();
-      closeModal('contactModal');
-      showToast(`Thanks! Your ${source} message for Adithyan was submitted.`);
+      const form = e.target;
+      const submitBtn = form.querySelector('button[type="submit"]');
+      const labelEl = submitBtn ? submitBtn.querySelector('span:last-child') : null;
+      const origLabel = labelEl ? labelEl.textContent : '';
+
+      const fd = new FormData(form);
+      const name = (fd.get('name') || '').toString().trim();
+      const email = (fd.get('email') || '').toString().trim();
+      const topic = (fd.get('topic') || source).toString().trim();
+      const company = (fd.get('company') || '').toString().trim();
+      const message = (fd.get('message') || '').toString().trim();
+
+      const payload = {
+        name,
+        email,
+        topic,
+        company: company || 'Not specified',
+        message,
+        source,
+        _subject: `Portfolio ${source}: ${name} (${topic})`,
+        _replyto: email,
+        _template: 'table',
+        _captcha: 'false'
+      };
+
+      if (submitBtn) submitBtn.disabled = true;
+      if (labelEl) labelEl.textContent = 'Sending...';
+
+      let sent = false;
+      if (window.location.protocol !== 'file:') {
+        try {
+          const res = await fetch('https://formsubmit.co/ajax/adithyantp47@gmail.com', {
+            method: 'POST',
+            headers: {
+              'Content-Type': 'application/json',
+              'Accept': 'application/json'
+            },
+            body: JSON.stringify(payload)
+          });
+          const data = await res.json().catch(() => ({}));
+          if (res.ok && (data.success === true || data.success === 'true')) {
+            sent = true;
+          }
+        } catch {}
+      }
+
+      if (sent) {
+        form.reset();
+        const msgBox = document.getElementById('contactModalMessage');
+        if (msgBox) delete msgBox.dataset.prefilled;
+        closeModal('contactModal');
+        showToast(`Sent! Adithyan will receive your ${source.toLowerCase()} by email.`);
+      } else {
+        const mailBody = [
+          `Name: ${name}`,
+          `Email: ${email}`,
+          company ? `Company: ${company}` : null,
+          `Topic: ${topic}`,
+          '',
+          message
+        ].filter(Boolean).join('\n');
+        const mailtoUrl = `mailto:adithyantp47@gmail.com?subject=${encodeURIComponent(payload._subject)}&body=${encodeURIComponent(mailBody)}`;
+        window.location.href = mailtoUrl;
+        closeModal('contactModal');
+        showToast('Opening your email app with your message ready.');
+      }
+
+      if (submitBtn) submitBtn.disabled = false;
+      if (labelEl) labelEl.textContent = origLabel;
     }
 
     // =========================================================================
