@@ -169,22 +169,21 @@
       transform: translate(0, 0) scale(1);
     }
 
-    @keyframes heroIntroBlur {
-      from {
-        opacity: 0;
-        filter: blur(22px);
-        transform: translateY(20px) scale(0.95);
-      }
-      to {
-        opacity: 1;
-        filter: blur(0px);
-        transform: translateY(0) scale(1);
-      }
+    .hero-intro {
+      opacity: 0;
+      filter: blur(16px);
+      transform: translateY(18px) scale(0.96);
+      transition:
+        opacity 1.5s ease-out,
+        filter 1.5s ease-out,
+        transform 1.5s ease-out;
+      transition-delay: var(--intro-delay, 0ms);
     }
 
-    .hero-intro {
-      animation: heroIntroBlur 1.35s var(--transition-smooth) var(--intro-delay, 0ms) both;
-      will-change: opacity, filter, transform;
+    body.hero-ready .hero-intro {
+      opacity: 1;
+      filter: blur(0px);
+      transform: translateY(0) scale(1);
     }
 
     @media (prefers-reduced-motion: reduce) {
@@ -194,7 +193,6 @@
         filter: none;
         transform: none;
         transition: none;
-        animation: none !important;
       }
     }
 
@@ -2167,6 +2165,7 @@
                 <img
                   src="profile.jpg"
                   alt="Adithyan T P — Portrait"
+                  decoding="async"
                   onerror="this.style.display='none'; document.getElementById('portraitFallback').style.display='flex';"
                 />
                 <div class="portrait-fallback" id="portraitFallback">
@@ -2907,6 +2906,21 @@
 
     revealElements.forEach(el => revealObserver.observe(el));
     revealVisibleOnScreen();
+
+    // Trigger opening hero blur animation after first paint so mobile browsers don't skip it while decoding fonts/images
+    function startHeroIntro() {
+      document.body.classList.add('hero-ready');
+    }
+    if (!prefersReducedMotion) {
+      requestAnimationFrame(() => {
+        requestAnimationFrame(() => {
+          setTimeout(startHeroIntro, 80);
+        });
+      });
+      setTimeout(startHeroIntro, 600);
+    } else {
+      startHeroIntro();
+    }
 
     // =========================================================================
     // 3. CONTINUOUS SCROLL-LINKED DEPTH BLUR
