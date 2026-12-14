@@ -32,7 +32,7 @@
       --font-sans: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
       --font-serif: 'Instrument Serif', Georgia, serif;
 
-      --container-max: 1240px;
+      --container-max: 1320px;
       --transition-smooth: cubic-bezier(0.22, 1, 0.36, 1);
     }
 
@@ -79,7 +79,7 @@
       width: 100%;
       max-width: var(--container-max);
       margin-inline: auto;
-      padding-inline: 36px;
+      padding-inline: 44px;
     }
 
     /* ==========================================================================
@@ -103,8 +103,8 @@
     }
 
     .ambient-orb-1 {
-      width: 440px;
-      height: 440px;
+      width: 480px;
+      height: 480px;
       background: radial-gradient(circle, #E5E0D5 0%, transparent 70%);
       top: 8%;
       left: 50%;
@@ -112,8 +112,8 @@
     }
 
     .ambient-orb-2 {
-      width: 380px;
-      height: 380px;
+      width: 420px;
+      height: 420px;
       background: radial-gradient(circle, #E3E7DF 0%, transparent 70%);
       bottom: 10%;
       right: -60px;
@@ -195,7 +195,7 @@
     }
 
     .site-header.scrolled {
-      background: rgba(242, 241, 236, 0.84);
+      background: rgba(242, 241, 236, 0.85);
       backdrop-filter: blur(18px);
       -webkit-backdrop-filter: blur(18px);
       border-bottom-color: rgba(20, 20, 20, 0.08);
@@ -205,26 +205,26 @@
       display: grid;
       grid-template-columns: 1fr auto 1fr;
       align-items: center;
-      height: 84px;
-      gap: 20px;
+      height: 88px;
+      gap: 24px;
     }
 
     .brand {
       justify-self: start;
       display: inline-flex;
       align-items: center;
-      gap: 10px;
+      gap: 11px;
       font-family: var(--font-serif);
       font-style: italic;
-      font-size: 24px;
+      font-size: 26px;
       letter-spacing: -0.01em;
       color: var(--ink-primary);
       white-space: nowrap;
     }
 
     .brand svg {
-      width: 18px;
-      height: 18px;
+      width: 19px;
+      height: 19px;
       flex-shrink: 0;
     }
 
@@ -232,14 +232,14 @@
       justify-self: center;
       display: flex;
       align-items: center;
-      gap: 30px;
+      gap: 34px;
       list-style: none;
     }
 
     .nav-links a {
-      font-size: 11.5px;
+      font-size: 12px;
       font-weight: 600;
-      letter-spacing: 0.06em;
+      letter-spacing: 0.07em;
       text-transform: uppercase;
       color: var(--ink-primary);
       position: relative;
@@ -272,12 +272,12 @@
     .btn-pill-dark {
       display: inline-flex;
       align-items: center;
-      gap: 9px;
+      gap: 10px;
       background: var(--ink-primary);
       color: #FFFFFF;
-      padding: 10px 18px;
+      padding: 11px 22px;
       border-radius: 9999px;
-      font-size: 12.5px;
+      font-size: 13px;
       font-weight: 500;
       white-space: nowrap;
       transition: transform 0.25s var(--transition-smooth), background 0.25s ease;
@@ -286,6 +286,27 @@
     .btn-pill-dark:hover {
       transform: translateY(-1px);
       background: #2A2A28;
+    }
+
+    .btn-pill-outline {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: transparent;
+      color: var(--ink-primary);
+      border: 1px solid var(--ink-primary);
+      padding: 10px 20px;
+      border-radius: 9999px;
+      font-size: 13px;
+      font-weight: 500;
+      white-space: nowrap;
+      transition: transform 0.25s var(--transition-smooth), background 0.25s ease, color 0.25s ease;
+    }
+
+    .btn-pill-outline:hover {
+      background: var(--ink-primary);
+      color: #FFFFFF;
+      transform: translateY(-1px);
     }
 
     .status-dot {
@@ -308,8 +329,8 @@
 
     .mobile-toggle {
       display: none;
-      width: 36px;
-      height: 36px;
+      width: 38px;
+      height: 38px;
       align-items: center;
       justify-content: center;
       border: 1px solid var(--border-subtle);
@@ -317,11 +338,11 @@
     }
 
     /* ==========================================================================
-       HERO SECTION
+       HERO SECTION (Scaled & Vertically Symmetric)
        ========================================================================== */
     .hero {
-      padding-block: 12px 30px;
-      min-height: calc(100vh - 84px);
+      padding-block: 10px 32px;
+      min-height: calc(100vh - 88px);
       display: flex;
       align-items: stretch;
     }
@@ -338,30 +359,34 @@
     .hero-grid {
       display: grid;
       grid-template-columns: 1fr auto 1fr;
-      align-items: center;
-      gap: 32px;
+      align-items: stretch;
+      gap: clamp(28px, 3.5vw, 56px);
       margin-block: auto;
-      padding-block: 16px 24px;
+      padding-block: 14px 20px;
     }
 
-    /* Left Column */
     .hero-left {
       justify-self: start;
-      max-width: 340px;
+      width: 100%;
+      max-width: 370px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      padding-block: 18px;
     }
 
     .hero-eyebrow {
-      font-size: 12px;
+      font-size: 12.5px;
       font-weight: 700;
-      letter-spacing: 0.05em;
+      letter-spacing: 0.06em;
       text-transform: uppercase;
       color: var(--ink-primary);
-      margin-bottom: 6px;
+      margin-bottom: 8px;
     }
 
     .hero-title-sans {
       font-family: var(--font-sans);
-      font-size: clamp(46px, 4.6vw, 64px);
+      font-size: clamp(50px, 5.1vw, 72px);
       font-weight: 400;
       line-height: 0.94;
       letter-spacing: -0.03em;
@@ -372,7 +397,7 @@
       font-family: var(--font-serif);
       font-style: italic;
       font-weight: 400;
-      font-size: clamp(54px, 5.4vw, 74px);
+      font-size: clamp(58px, 5.8vw, 82px);
       line-height: 0.95;
       letter-spacing: -0.015em;
       color: var(--ink-primary);
@@ -383,18 +408,18 @@
     .tag-cluster {
       display: flex;
       align-items: center;
-      margin: 22px 0;
+      margin: 24px 0 22px;
       flex-wrap: nowrap;
     }
 
     .dashed-pill {
       display: inline-flex;
       align-items: center;
-      padding: 9px 16px;
+      padding: 10px 18px;
       border-radius: 9999px;
       border: 1px dashed var(--border-dashed);
       background: var(--bg-chip);
-      font-size: 11.5px;
+      font-size: 12.5px;
       font-weight: 600;
       color: var(--ink-primary);
       white-space: nowrap;
@@ -413,28 +438,29 @@
     }
 
     .hero-bio {
-      font-size: 13px;
-      line-height: 1.55;
+      font-size: 14.5px;
+      line-height: 1.58;
       color: var(--ink-secondary);
-      max-width: 295px;
-      margin-bottom: 30px;
+      max-width: 340px;
+      margin-bottom: 24px;
     }
 
     /* Circular CTA */
     .circle-cta {
-      width: 146px;
-      height: 146px;
+      width: clamp(148px, 12vw, 168px);
+      height: clamp(148px, 12vw, 168px);
       border-radius: 50%;
       border: 1px solid #2C2C2A;
-      background: rgba(242, 241, 236, 0.55);
+      background: rgba(242, 241, 236, 0.6);
       backdrop-filter: blur(4px);
       -webkit-backdrop-filter: blur(4px);
       display: flex;
       flex-direction: column;
       justify-content: center;
       align-items: flex-start;
-      padding-left: 30px;
+      padding-left: 34px;
       text-align: left;
+      flex-shrink: 0;
       transition: background 0.35s var(--transition-smooth), color 0.35s ease, transform 0.35s var(--transition-smooth);
     }
 
@@ -445,13 +471,13 @@
     }
 
     .circle-cta-kicker {
-      font-size: 8.5px;
+      font-size: 9px;
       font-weight: 600;
       letter-spacing: 0.06em;
       text-transform: uppercase;
       color: var(--ink-muted);
-      line-height: 1.25;
-      margin-bottom: 5px;
+      line-height: 1.3;
+      margin-bottom: 6px;
       transition: color 0.35s ease;
     }
 
@@ -460,7 +486,7 @@
     }
 
     .circle-cta-label {
-      font-size: 19px;
+      font-size: 21px;
       font-weight: 500;
       line-height: 1.08;
       letter-spacing: -0.02em;
@@ -468,8 +494,8 @@
     }
 
     .circle-cta-arrow {
-      width: 14px;
-      height: 14px;
+      width: 15px;
+      height: 15px;
       transition: transform 0.3s var(--transition-smooth);
     }
 
@@ -477,7 +503,7 @@
       transform: translate(3px, -3px);
     }
 
-    /* Center Column: Tall Oval Portrait */
+    /* Center Column: Scaled Tall Oval Portrait */
     .hero-center {
       justify-self: center;
       display: flex;
@@ -486,12 +512,13 @@
     }
 
     .portrait-frame {
-      width: clamp(280px, 26vw, 370px);
-      height: clamp(400px, 37vw, 520px);
+      height: clamp(420px, min(40vw, 63vh), 580px);
+      aspect-ratio: 415 / 580;
+      width: auto;
       border-radius: 9999px;
       background: var(--bg-surface);
-      padding: 22px;
-      box-shadow: 0 4px 36px rgba(20, 20, 20, 0.045);
+      padding: clamp(18px, 1.8vw, 24px);
+      box-shadow: 0 6px 40px rgba(20, 20, 20, 0.05);
     }
 
     .portrait-inner {
@@ -550,7 +577,8 @@
       display: flex;
       flex-direction: column;
       align-items: flex-end;
-      gap: 28px;
+      justify-content: space-between;
+      padding-block: 18px;
       text-align: right;
     }
 
@@ -561,17 +589,17 @@
     }
 
     .stat-label {
-      font-size: 10.5px;
+      font-size: 11px;
       font-weight: 500;
-      letter-spacing: 0.05em;
+      letter-spacing: 0.06em;
       text-transform: uppercase;
       color: var(--ink-muted);
-      line-height: 1.3;
-      margin-bottom: 4px;
+      line-height: 1.35;
+      margin-bottom: 5px;
     }
 
     .stat-value {
-      font-size: clamp(36px, 3.5vw, 48px);
+      font-size: clamp(40px, 3.8vw, 56px);
       font-weight: 400;
       line-height: 1;
       letter-spacing: -0.025em;
@@ -588,27 +616,27 @@
     }
 
     .hero-tagline {
-      font-size: 12.5px;
+      font-size: 13.5px;
       color: var(--ink-secondary);
       white-space: nowrap;
     }
 
     .hero-divider-fade {
       flex: 1;
-      max-width: 360px;
+      max-width: 420px;
       height: 1px;
-      background: linear-gradient(90deg, transparent, rgba(20, 20, 20, 0.14), transparent);
+      background: linear-gradient(90deg, transparent, rgba(20, 20, 20, 0.16), transparent);
     }
 
     .social-row {
       display: flex;
       align-items: center;
-      gap: 10px;
+      gap: 12px;
     }
 
     .social-btn {
-      width: 34px;
-      height: 34px;
+      width: 38px;
+      height: 38px;
       border-radius: 50%;
       background: var(--bg-social);
       display: grid;
@@ -624,15 +652,15 @@
     }
 
     .social-btn svg {
-      width: 14px;
-      height: 14px;
+      width: 15px;
+      height: 15px;
     }
 
     /* ==========================================================================
        SHARED SECTION STYLES
        ========================================================================== */
     .section {
-      padding-block: 96px;
+      padding-block: 100px;
       border-top: 1px solid var(--border-subtle);
     }
 
@@ -649,7 +677,7 @@
       display: inline-flex;
       align-items: center;
       gap: 8px;
-      font-size: 11px;
+      font-size: 11.5px;
       font-weight: 700;
       letter-spacing: 0.08em;
       text-transform: uppercase;
@@ -658,7 +686,7 @@
     }
 
     .section-title {
-      font-size: clamp(34px, 4vw, 52px);
+      font-size: clamp(36px, 4vw, 54px);
       font-weight: 400;
       line-height: 1.05;
       letter-spacing: -0.025em;
@@ -678,15 +706,15 @@
       display: flex;
       align-items: center;
       flex-wrap: wrap;
-      gap: 8px;
+      gap: 10px;
     }
 
     .filter-pill {
-      padding: 9px 18px;
+      padding: 10px 20px;
       border-radius: 9999px;
       border: 1px dashed var(--border-dashed);
       background: var(--bg-chip);
-      font-size: 12px;
+      font-size: 12.5px;
       font-weight: 600;
       color: var(--ink-secondary);
       transition: all 0.25s ease;
@@ -703,13 +731,13 @@
     .projects-grid {
       display: grid;
       grid-template-columns: repeat(2, 1fr);
-      gap: 28px;
+      gap: 30px;
     }
 
     .project-card {
       background: var(--bg-surface);
       border-radius: 28px;
-      padding: 20px;
+      padding: 22px;
       border: 1px solid rgba(20, 20, 20, 0.06);
       display: flex;
       flex-direction: column;
@@ -727,7 +755,7 @@
     }
 
     .project-visual {
-      height: 280px;
+      height: 300px;
       border-radius: 20px;
       overflow: hidden;
       position: relative;
@@ -735,7 +763,7 @@
       align-items: center;
       justify-content: center;
       padding: 28px;
-      margin-bottom: 20px;
+      margin-bottom: 22px;
     }
 
     .visual-sand { background: #E7E4DC; }
@@ -745,11 +773,11 @@
 
     .ui-mock {
       width: 100%;
-      max-width: 350px;
-      border-radius: 16px;
+      max-width: 370px;
+      border-radius: 18px;
       background: #FFFFFF;
       color: var(--ink-primary);
-      padding: 20px;
+      padding: 22px;
       box-shadow: 0 20px 45px rgba(0, 0, 0, 0.12);
       transition: transform 0.45s var(--transition-smooth);
     }
@@ -763,7 +791,7 @@
       justify-content: space-between;
       align-items: center;
       margin-bottom: 14px;
-      font-size: 10px;
+      font-size: 10.5px;
       text-transform: uppercase;
       letter-spacing: 0.06em;
       color: var(--ink-muted);
@@ -784,7 +812,7 @@
     .ui-mock-title {
       font-family: var(--font-serif);
       font-style: italic;
-      font-size: 25px;
+      font-size: 27px;
       line-height: 1.05;
       margin-bottom: 8px;
     }
@@ -793,23 +821,23 @@
       display: grid;
       grid-template-columns: repeat(2, 1fr);
       gap: 10px;
-      margin-top: 14px;
+      margin-top: 16px;
     }
 
     .ui-mock-box {
       background: #F4F3EF;
-      border-radius: 10px;
-      padding: 10px;
+      border-radius: 12px;
+      padding: 11px;
     }
 
     .ui-mock-box strong {
       display: block;
-      font-size: 14.5px;
+      font-size: 15px;
       font-weight: 600;
     }
 
     .ui-mock-box span {
-      font-size: 10px;
+      font-size: 10.5px;
       color: var(--ink-muted);
     }
 
@@ -819,20 +847,21 @@
       justify-content: space-between;
       gap: 16px;
       padding: 4px 8px 8px;
+      flex: 1;
     }
 
     .project-title {
-      font-size: 21px;
+      font-size: 22px;
       font-weight: 500;
       letter-spacing: -0.02em;
       margin-bottom: 6px;
     }
 
     .project-desc {
-      font-size: 13.5px;
+      font-size: 14px;
       color: var(--ink-secondary);
-      line-height: 1.5;
-      margin-bottom: 14px;
+      line-height: 1.55;
+      margin-bottom: 16px;
     }
 
     .project-tags {
@@ -842,13 +871,13 @@
     }
 
     .project-tags .dashed-pill {
-      padding: 6px 12px;
-      font-size: 11px;
+      padding: 6px 13px;
+      font-size: 11.5px;
     }
 
     .project-arrow-btn {
-      width: 42px;
-      height: 42px;
+      width: 44px;
+      height: 44px;
       border-radius: 50%;
       border: 1px solid var(--border-subtle);
       display: grid;
@@ -874,7 +903,7 @@
     }
 
     .about-statement {
-      font-size: 16.5px;
+      font-size: 17px;
       line-height: 1.62;
       color: var(--ink-secondary);
       margin: 24px 0 32px;
@@ -889,9 +918,10 @@
 
     .mini-info-card {
       background: var(--bg-surface);
-      padding: 20px;
+      padding: 22px;
       border-radius: 20px;
       border: 1px solid rgba(20, 20, 20, 0.06);
+      height: 100%;
     }
 
     .mini-info-card span {
@@ -905,7 +935,7 @@
     }
 
     .mini-info-card strong {
-      font-size: 15px;
+      font-size: 15.5px;
       font-weight: 600;
       line-height: 1.35;
       display: block;
@@ -918,7 +948,7 @@
 
     .service-row {
       border-bottom: 1px solid var(--border-subtle);
-      padding: 24px 0;
+      padding: 26px 0;
     }
 
     .service-trigger {
@@ -939,19 +969,19 @@
     .service-num {
       font-family: var(--font-serif);
       font-style: italic;
-      font-size: 20px;
+      font-size: 21px;
       color: var(--ink-muted);
     }
 
     .service-name {
-      font-size: 21px;
+      font-size: 22px;
       font-weight: 500;
       letter-spacing: -0.015em;
     }
 
     .service-plus {
-      width: 34px;
-      height: 34px;
+      width: 36px;
+      height: 36px;
       border-radius: 50%;
       border: 1px solid var(--border-subtle);
       background: var(--bg-surface);
@@ -980,9 +1010,9 @@
     }
 
     .service-body-inner {
-      padding: 16px 0 4px 38px;
+      padding: 16px 0 4px 40px;
       color: var(--ink-secondary);
-      font-size: 14px;
+      font-size: 14.5px;
       line-height: 1.6;
     }
 
@@ -990,12 +1020,12 @@
       display: flex;
       flex-wrap: wrap;
       gap: 8px;
-      margin-top: 12px;
+      margin-top: 14px;
     }
 
     .service-deliverables .dashed-pill {
-      padding: 6px 12px;
-      font-size: 11px;
+      padding: 6px 13px;
+      font-size: 11.5px;
     }
 
     /* ==========================================================================
@@ -1008,15 +1038,15 @@
 
     .exp-row {
       display: grid;
-      grid-template-columns: 190px 1.2fr 1.1fr auto;
+      grid-template-columns: 195px 1.25fr 1.05fr auto;
       align-items: center;
       gap: 24px;
-      padding: 26px 0;
+      padding: 28px 0;
       border-bottom: 1px solid var(--border-subtle);
     }
 
     .exp-period {
-      font-size: 11.5px;
+      font-size: 12px;
       font-weight: 600;
       letter-spacing: 0.05em;
       color: var(--ink-muted);
@@ -1024,54 +1054,54 @@
     }
 
     .exp-role {
-      font-size: 19px;
+      font-size: 20px;
       font-weight: 500;
       letter-spacing: -0.01em;
     }
 
     .exp-sub {
-      font-size: 13px;
+      font-size: 13.5px;
       color: var(--ink-secondary);
       margin-top: 4px;
-      line-height: 1.45;
+      line-height: 1.5;
     }
 
     .exp-company {
       font-family: var(--font-serif);
       font-style: italic;
-      font-size: 22px;
+      font-size: 23px;
       color: var(--ink-secondary);
     }
 
     .edu-grid {
       display: grid;
       grid-template-columns: repeat(2, 1fr);
-      gap: 24px;
+      gap: 28px;
     }
 
     .edu-card {
       background: var(--bg-surface);
       border-radius: 24px;
-      padding: 32px;
+      padding: 34px;
       border: 1px solid rgba(20, 20, 20, 0.06);
       display: flex;
       flex-direction: column;
       justify-content: space-between;
-      gap: 20px;
+      gap: 22px;
     }
 
     .edu-title {
       font-family: var(--font-serif);
-      font-size: 28px;
-      line-height: 1.18;
+      font-size: 30px;
+      line-height: 1.16;
       color: var(--ink-primary);
-      margin-bottom: 8px;
+      margin-bottom: 10px;
     }
 
     .edu-meta {
-      font-size: 14px;
+      font-size: 14.5px;
       color: var(--ink-secondary);
-      line-height: 1.55;
+      line-height: 1.6;
     }
 
     .edu-footer {
@@ -1080,9 +1110,9 @@
       justify-content: space-between;
       flex-wrap: wrap;
       gap: 10px;
-      padding-top: 12px;
+      padding-top: 14px;
       border-top: 1px solid var(--border-subtle);
-      font-size: 13px;
+      font-size: 13.5px;
     }
 
     /* ==========================================================================
@@ -1091,11 +1121,11 @@
     .contact-box {
       background: var(--bg-surface);
       border-radius: 36px;
-      padding: 56px;
+      padding: 58px;
       border: 1px solid rgba(20, 20, 20, 0.06);
       display: grid;
       grid-template-columns: 1fr 1fr;
-      gap: 48px;
+      gap: 52px;
       align-items: center;
     }
 
@@ -1113,7 +1143,7 @@
 
     .input-field {
       width: 100%;
-      padding: 14px 18px;
+      padding: 15px 18px;
       border-radius: 14px;
       border: 1px solid var(--border-subtle);
       background: var(--bg-canvas);
@@ -1130,18 +1160,18 @@
     }
 
     textarea.input-field {
-      min-height: 120px;
+      min-height: 124px;
       resize: vertical;
     }
 
     .site-footer {
-      padding-block: 40px 48px;
+      padding-block: 42px 50px;
       display: flex;
       align-items: center;
       justify-content: space-between;
       flex-wrap: wrap;
       gap: 16px;
-      font-size: 12.5px;
+      font-size: 13px;
       color: var(--ink-muted);
     }
 
@@ -1198,13 +1228,20 @@
       color: #FFFFFF;
     }
 
+    .modal-actions {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+
     .pm-bullets {
       list-style: none;
       display: flex;
       flex-direction: column;
       gap: 8px;
       margin-bottom: 18px;
-      font-size: 13.5px;
+      font-size: 14px;
       color: var(--ink-secondary);
     }
 
@@ -1251,6 +1288,10 @@
        RESPONSIVE BREAKPOINTS
        ========================================================================== */
     @media (max-width: 1024px) {
+      .container {
+        padding-inline: 28px;
+      }
+
       .nav-inner {
         grid-template-columns: auto 1fr auto;
       }
@@ -1265,13 +1306,17 @@
       .hero-left {
         justify-self: center;
         max-width: 480px;
-        display: flex;
-        flex-direction: column;
         align-items: center;
+        padding-block: 0;
       }
 
       .hero-bio {
         max-width: 400px;
+        margin-inline: auto;
+      }
+
+      .tag-cluster {
+        justify-content: center;
       }
 
       .hero-right {
@@ -1281,7 +1326,8 @@
         justify-content: center;
         align-items: center;
         text-align: center;
-        gap: 28px 40px;
+        padding-block: 0;
+        gap: 28px 44px;
       }
 
       .stat-item {
@@ -1312,7 +1358,7 @@
       .nav-links {
         display: none;
         position: absolute;
-        top: 84px;
+        top: 88px;
         left: 0;
         right: 0;
         background: rgba(242, 241, 236, 0.96);
@@ -1412,20 +1458,22 @@
 
           <!-- Left Column -->
           <div class="hero-left" data-reveal="left" style="--reveal-delay: 40ms;">
-            <div class="hero-eyebrow">Computer Science • CUSAT</div>
-            <h1 class="hero-title-sans">App &amp; AI</h1>
-            <div class="hero-title-serif">Developer.</div>
+            <div>
+              <div class="hero-eyebrow">Computer Science • CUSAT</div>
+              <h1 class="hero-title-sans">App &amp; AI</h1>
+              <div class="hero-title-serif">Developer.</div>
 
-            <div class="tag-cluster" aria-label="Specialties">
-              <span class="dashed-pill">#Flutter</span>
-              <span class="dashed-pill">#AI / ML</span>
-              <span class="dashed-pill">#UI Design</span>
+              <div class="tag-cluster" aria-label="Specialties">
+                <span class="dashed-pill">#Flutter</span>
+                <span class="dashed-pill">#AI / ML</span>
+                <span class="dashed-pill">#UI Design</span>
+              </div>
+
+              <p class="hero-bio">
+                Computer Science undergraduate skilled in Flutter, Python, and AI/ML—building
+                user-focused mobile apps, RAG assistants, APIs, and scalable backend systems.
+              </p>
             </div>
-
-            <p class="hero-bio">
-              Computer Science undergraduate skilled in Flutter, Python, and AI/ML—building
-              user-focused mobile apps, RAG assistants, APIs, and scalable backend systems.
-            </p>
 
             <button class="circle-cta" onclick="openModal('contactModal')">
               <span class="circle-cta-kicker">Discuss your<br />project</span>
@@ -1436,19 +1484,18 @@
             </button>
           </div>
 
-          <!-- Center Column (Oval Portrait Frame) -->
+          <!-- Center Column (Oval Portrait Frame using profile.png) -->
           <div class="hero-center" data-reveal="scale" style="--reveal-delay: 120ms;">
             <div class="portrait-frame">
               <div class="portrait-inner">
-                <!-- Save your uploaded photo as profile.jpg in the same folder as index.html -->
                 <img
-                  src="profile.jpg"
+                  src="profile.png"
                   alt="Adithyan T P — Portrait"
                   onerror="this.style.display='none'; document.getElementById('portraitFallback').style.display='flex';"
                 />
                 <div class="portrait-fallback" id="portraitFallback">
                   <span>AT</span>
-                  <small>Save your photo as <strong>profile.jpg</strong> in the same folder to display it here.</small>
+                  <small>Place <strong>profile.png</strong> in the root folder to display your photo.</small>
                 </div>
               </div>
             </div>
@@ -1481,7 +1528,7 @@
           <p class="hero-tagline">Kochi, Kerala — Crafting user-focused apps, APIs &amp; intelligent AI systems.</p>
           <div class="hero-divider-fade" aria-hidden="true"></div>
           <div class="social-row">
-            <a href="https://github.com/" target="_blank" rel="noopener noreferrer" class="social-btn" aria-label="GitHub">
+            <a href="https://github.com/dithyn" target="_blank" rel="noopener noreferrer" class="social-btn" aria-label="GitHub">
               <svg viewBox="0 0 24 24" fill="currentColor">
                 <path d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z" />
               </svg>
@@ -1531,7 +1578,7 @@
                   <div class="ui-mock-dots"><span></span><span></span><span></span></div>
                 </div>
                 <div class="ui-mock-title">LMS AI Assistant</div>
-                <p style="font-size:11px; color:var(--ink-muted);">Role-aware semantic search &amp; course guidance</p>
+                <p style="font-size:11.5px; color:var(--ink-muted);">Role-aware semantic search &amp; course guidance</p>
                 <div class="ui-mock-metrics">
                   <div class="ui-mock-box"><strong>30+ Courses</strong><span>Structured Dataset</span></div>
                   <div class="ui-mock-box"><strong>ChromaDB</strong><span>Semantic Retrieval</span></div>
@@ -1561,7 +1608,7 @@
                   <div class="ui-mock-dots"><span></span><span></span><span></span></div>
                 </div>
                 <div class="ui-mock-title">Campus Surveillance</div>
-                <p style="font-size:11px; color:var(--ink-muted);">Real-time tracking &amp; anomaly alerts</p>
+                <p style="font-size:11.5px; color:var(--ink-muted);">Real-time tracking &amp; anomaly alerts</p>
                 <div class="ui-mock-metrics">
                   <div class="ui-mock-box"><strong>YOLOv8</strong><span>Person Tracking</span></div>
                   <div class="ui-mock-box"><strong>PostgreSQL</strong><span>Event Logs</span></div>
@@ -1582,7 +1629,7 @@
             </div>
           </article>
 
-          <!-- Project 3 -->
+          <!-- Project 3: MovCheck (Links to ./project/movcheck/ inside modal) -->
           <article class="project-card" data-category="flutter" data-reveal style="--reveal-delay: 80ms;" onclick="openProjectModal(2)">
             <div class="project-visual visual-sage">
               <div class="ui-mock">
@@ -1590,8 +1637,8 @@
                   <span>Cross-Platform • Mobile</span>
                   <div class="ui-mock-dots"><span></span><span></span><span></span></div>
                 </div>
-                <div class="ui-mock-title">CineList Watchlist</div>
-                <p style="font-size:11px; color:var(--ink-muted);">Movie discovery, reviews &amp; user auth</p>
+                <div class="ui-mock-title">MovCheck Watchlist</div>
+                <p style="font-size:11.5px; color:var(--ink-muted);">Movie discovery, reviews &amp; user auth</p>
                 <div class="ui-mock-metrics">
                   <div class="ui-mock-box"><strong>Flutter</strong><span>Dart UI</span></div>
                   <div class="ui-mock-box"><strong>Firebase</strong><span>Auth &amp; Firestore</span></div>
@@ -1600,7 +1647,7 @@
             </div>
             <div class="project-meta">
               <div>
-                <h3 class="project-title">Movie Review &amp; Watchlist Application</h3>
+                <h3 class="project-title">MovCheck — Movie Review &amp; Watchlist App</h3>
                 <p class="project-desc">Cross-platform mobile app featuring movie discovery, community reviews, personal watchlists, and consistent navigation.</p>
                 <div class="project-tags">
                   <span class="dashed-pill">#Flutter</span>
@@ -1621,7 +1668,7 @@
                   <div class="ui-mock-dots"><span></span><span></span><span></span></div>
                 </div>
                 <div class="ui-mock-title">SONAR Mine Detection</div>
-                <p style="font-size:11px; color:var(--ink-muted);">Signal classification &amp; ML modeling</p>
+                <p style="font-size:11.5px; color:var(--ink-muted);">Signal classification &amp; ML modeling</p>
                 <div class="ui-mock-metrics">
                   <div class="ui-mock-box"><strong>Python</strong><span>ML Pipeline</span></div>
                   <div class="ui-mock-box"><strong>SONAR</strong><span>Acoustic Data</span></div>
@@ -1943,6 +1990,7 @@
     </div>
   </div>
 
+  <!-- Project Details Modal (Includes dynamic App Presentation button) -->
   <div class="modal-backdrop" id="projectModal" role="dialog" aria-modal="true" aria-labelledby="projectModalTitle">
     <div class="modal-card">
       <button class="modal-close" onclick="closeModal('projectModal')" aria-label="Close modal">×</button>
@@ -1951,10 +1999,16 @@
       <ul class="pm-bullets" id="pmBullets"></ul>
       <div id="pmImpact" class="mini-info-card" style="margin-bottom:20px;"></div>
       <div class="project-tags" id="pmTags" style="margin-bottom:24px;"></div>
-      <button class="btn-pill-dark" onclick="closeModal('projectModal'); openModal('contactModal');">
-        <span class="status-dot"></span>
-        <span>Discuss this project</span>
-      </button>
+      <div class="modal-actions">
+        <a id="pmDemoBtn" href="#" class="btn-pill-dark" style="display:none;">
+          <span class="status-dot"></span>
+          <span id="pmDemoLabel">View App Presentation ↗</span>
+        </a>
+        <button id="pmDiscussBtn" class="btn-pill-dark" onclick="closeModal('projectModal'); openModal('contactModal');">
+          <span class="status-dot"></span>
+          <span>Discuss this project</span>
+        </button>
+      </div>
     </div>
   </div>
 
@@ -2000,7 +2054,7 @@
     function renderTopoDots() {
       topoCtx.clearRect(0, 0, viewportW, viewportH);
 
-      const spacing = viewportW < 768 ? 24 : 21;
+      const spacing = viewportW < 768 ? 24 : 22;
       const cols = Math.ceil(viewportW / spacing) + 1;
       const rows = Math.ceil(viewportH / spacing) + 1;
       const contourLevels = 6.5;
@@ -2017,22 +2071,20 @@
 
           let elev = terrainElevation(nx, ny, topoTime);
 
-          // Gentle elevation ripple near pointer
           const dx = baseX - pointerX;
           const dy = baseY - pointerY;
           const distSq = dx * dx + dy * dy;
-          if (distSq < 32400) { // 180px radius
+          if (distSq < 32400) {
             const falloff = 1 - Math.sqrt(distSq) / 180;
             elev += falloff * 0.14;
           }
 
-          // Topographic contour band intensity (peaks along isolines)
           const wave = Math.abs(Math.sin(elev * Math.PI * contourLevels));
-          const contourBand = Math.max(0, 1 - wave / 0.34);
+          const contourBand = Math.max(0, 1 - wave / 0.35);
           const smoothBand = contourBand * contourBand;
 
-          const radius = 0.78 + smoothBand * 1.45;
-          const alpha = 0.055 + smoothBand * 0.195;
+          const radius = 0.85 + smoothBand * 1.55;
+          const alpha = 0.06 + smoothBand * 0.20;
           const liftY = -elev * 5;
 
           topoCtx.beginPath();
@@ -2210,7 +2262,7 @@
       },
       {
         kicker: "Project 03 • Cross-Platform Mobile App",
-        title: "Movie Review and Watchlist Application",
+        title: "MovCheck — Movie Review & Watchlist App",
         bullets: [
           "Developed a cross-platform Flutter application with features for movie discovery, reviews, and personal watchlists.",
           "Integrated Firebase Authentication and Cloud Firestore for user authentication and data management.",
@@ -2218,7 +2270,9 @@
         ],
         impactLabel: "Tech Stack",
         impactValue: "Flutter • Dart • Firebase Auth • Cloud Firestore",
-        tags: ["#Flutter", "#Dart", "#Firebase"]
+        tags: ["#Flutter", "#Dart", "#Firebase"],
+        demoUrl: "./project/movcheck/",
+        demoLabel: "View App Presentation ↗"
       },
       {
         kicker: "Project 04 • KELTRON Knowledge Centre",
@@ -2242,6 +2296,20 @@
       document.getElementById('pmTags').innerHTML = p.tags
         .map(t => `<span class="dashed-pill">${t}</span>`)
         .join('');
+
+      const demoBtn = document.getElementById('pmDemoBtn');
+      const discussBtn = document.getElementById('pmDiscussBtn');
+
+      if (p.demoUrl) {
+        demoBtn.href = p.demoUrl;
+        document.getElementById('pmDemoLabel').textContent = p.demoLabel || "View Presentation ↗";
+        demoBtn.style.display = 'inline-flex';
+        discussBtn.className = 'btn-pill-outline';
+      } else {
+        demoBtn.style.display = 'none';
+        discussBtn.className = 'btn-pill-dark';
+      }
+
       openModal('projectModal');
     }
 
